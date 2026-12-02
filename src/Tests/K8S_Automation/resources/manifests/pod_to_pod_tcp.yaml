@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: owlsm-tcp
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: owlsm-tcp-server
+  namespace: owlsm-tcp
+  labels:
+    app: owlsm-tcp-server
+    owlsm-automation: pod
+  annotations:
+    owlsm/alias: tcp_server
+spec:
+  nodeName: <main_node_name>
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 1
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: owlsm-tcp-server
+      image: busybox:1.36
+      imagePullPolicy: IfNotPresent
+      command:
+        - /bin/sh
+        - -c
+        - while true; do nc -l -p 18080; done
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: owlsm-tcp-client
+  namespace: owlsm-tcp
+  labels:
+    app: owlsm-tcp-client
+    owlsm-automation: pod
+  annotations:
+    owlsm/alias: tcp_client
+spec:
+  nodeName: <main_node_name>
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 1
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: owlsm-tcp-client
+      image: busybox:1.36
+      imagePullPolicy: IfNotPresent
+      command:
+        - /bin/sleep
+        - infinity

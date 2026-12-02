@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 import paramiko
 
-from Utils.cluster_models import Cluster, ClusterType, Node, Pod, StdoutReader
+from Utils.cluster_models import Cluster, ClusterType, Node, Pod, Service, StdoutReader
 from Utils.logger_utils import logger
 from globals.global_numbers import global_numbers
 from state_db.cluster_object_db import cluster_object_db
@@ -186,6 +186,7 @@ def deploy_manifest(name: str) -> None:
     if not refs:
         raise RuntimeError(f"manifest {name} has no pods")
     _remember_manifest_pods(name, refs)
+    _remember_manifest_services(items)
 
 
 def delete_manifest(name: str, check: bool = True) -> None:
@@ -238,6 +239,13 @@ def pods_in_manifest(name: str) -> list[Pod]:
         seen.add(key)
         pods.append(pod)
     return pods
+
+
+def get_service(alias: str) -> Service:
+    service = get_cluster().main_node.services_by_alias.get(alias)
+    if service is None:
+        raise RuntimeError(f"service {alias} is not deployed")
+    return service
 
 
 def get_pod(alias: str) -> Pod:
@@ -488,12 +496,17 @@ def _discover_nodes() -> list[tuple[Node, bool]]:
     for item in payload.get("items", []):
         name = item["metadata"]["name"]
         ip = _node_ssh_ip(item)
+        internal_ip = _address_of_type(item, "InternalIP")
         if not ip:
             raise RuntimeError(f"node {name} has no SSH address")
+        if not internal_ip:
+            raise RuntimeError(f"node {name} has no InternalIP")
         labels = item.get("metadata", {}).get("labels", {})
         is_control_plane = "node-role.kubernetes.io/control-plane" in labels
-        discovered.append((Node(name=name, ip=ip), is_control_plane))
-        logger.log_info(f"Found node {name} ip={ip} control_plane={is_control_plane}")
+        discovered.append((Node(name=name, ip=ip, internal_ip=internal_ip), is_control_plane))
+        logger.log_info(
+            f"Found node {name} ssh_ip={ip} internal_ip={internal_ip} control_plane={is_control_plane}"
+        )
     return discovered
 
 
@@ -723,6 +736,33 @@ def _remember_manifest_pods(manifest_name: str, refs: list[tuple[str, str, str]]
     logger.log_info(f"manifest {manifest_name} recorded {len(recorded)} pods")
 
 
+def _remember_manifest_services(items: list[dict]) -> None:
+    seen: set[str] = set()
+    for item in items:
+        if item.get("kind") != "Service":
+            continue
+        metadata = item.get("metadata") or {}
+        alias = (metadata.get("annotations") or {}).get(_POD_ALIAS_ANNOTATION, "")
+        if not alias:
+            continue
+        if alias in seen:
+            raise RuntimeError(f"duplicate {_POD_ALIAS_ANNOTATION} on services: {alias}")
+        seen.add(alias)
+        name = metadata.get("name", "")
+        namespace = metadata.get("namespace", "")
+        cluster_ip = (item.get("spec") or {}).get("clusterIP", "")
+        if not name or not namespace:
+            raise RuntimeError(f"service {alias} needs a name and namespace")
+        if not cluster_ip or cluster_ip in ("None", "Pending"):
+            raise RuntimeError(f"service {namespace}/{name} has no cluster IP")
+        get_cluster().main_node.services_by_alias[alias] = Service(
+            name=name,
+            namespace=namespace,
+            cluster_ip=cluster_ip,
+        )
+        logger.log_info(f"service {alias} is {namespace}/{name} at {cluster_ip}")
+
+
 def _pods_in_namespaces(namespaces: set[str]) -> dict[tuple[str, str], Pod]:
     found: dict[tuple[str, str], Pod] = {}
     for namespace in sorted(namespaces):
@@ -748,6 +788,7 @@ def forget_manifest_pods() -> None:
         return
     keep = global_strings.TEST_POD_ALIAS
     for node in cluster.nodes():
+        node.services_by_alias.clear()
         for alias in list(node.pods_by_alias):
             if alias != keep:
                 _drop_pod_alias(node, alias)
@@ -847,6 +888,7 @@ def _pod_from_item(item: dict) -> Pod:
         labels=dict(metadata.get("labels") or {}),
         container_name=container_name,
         container_id=container_id,
+        ip=status.get("podIP", "") or "",
     )
 
 

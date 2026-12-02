@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: owlsm-tcp-svc
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: owlsm-tcp-svc-server
+  namespace: owlsm-tcp-svc
+  labels:
+    app: owlsm-tcp-svc-server
+    owlsm-automation: pod
+  annotations:
+    owlsm/alias: tcp_svc_server
+spec:
+  nodeName: <main_node_name>
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 1
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: owlsm-tcp-svc-server
+      image: busybox:1.36
+      imagePullPolicy: IfNotPresent
+      command:
+        - /bin/sh
+        - -c
+        - while true; do nc -l -p 18080; done
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: owlsm-tcp-svc-client
+  namespace: owlsm-tcp-svc
+  labels:
+    app: owlsm-tcp-svc-client
+    owlsm-automation: pod
+  annotations:
+    owlsm/alias: tcp_svc_client
+spec:
+  nodeName: <main_node_name>
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 1
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: owlsm-tcp-svc-client
+      image: busybox:1.36
+      imagePullPolicy: IfNotPresent
+      command:
+        - /bin/sleep
+        - infinity
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: owlsm-tcp-svc
+  namespace: owlsm-tcp-svc
+  annotations:
+    owlsm/alias: tcp_svc
+spec:
+  selector:
+    app: owlsm-tcp-svc-server
+  ports:
+    - port: 18081
+      targetPort: 18080

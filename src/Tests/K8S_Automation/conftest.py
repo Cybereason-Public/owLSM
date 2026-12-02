@@ -25,6 +25,7 @@ from Utils.owlsm_utils import (
 )
 from globals.global_objects import global_objects
 from globals.global_strings import global_strings
+from steps.network_steps import stop_main_node_tcp_listener
 
 
 @pytest.fixture(scope="function")
@@ -103,6 +104,7 @@ def pytest_bdd_before_scenario(request, feature, scenario):
 def pytest_bdd_after_scenario(request, feature, scenario):
     logger.log_info(f"AFTER scenario: '{scenario.name}' in feature: '{feature.name}'")
     save_log_files(scenario.name)
+    stop_main_node_tcp_listener()
     cleanup_cluster_objects()
     forget_manifest_pods()
 

@@ -3,6 +3,7 @@ from pytest_bdd import scenario
 from steps.event_steps import *
 from steps.file_steps import *
 from steps.log_steps import *
+from steps.network_steps import *
 from steps.owlsm_steps import *
 from steps.pod_steps import *
 
@@ -81,4 +82,24 @@ def test_chmod_on_one_hundred_pods_that_existed_before_owlsm_started():
     "container restart keeps the pod uid and updates the container id",
 )
 def test_container_restart_keeps_the_pod_uid_and_updates_the_container_id():
+    pass
+
+
+@scenario("on_tcp_test.feature", "pod to pod tcp by pod ip")
+def test_pod_to_pod_tcp_by_pod_ip():
+    pass
+
+
+@scenario("on_tcp_test.feature", "pod to service tcp by cluster ip")
+def test_pod_to_service_tcp_by_cluster_ip():
+    pass
+
+
+@scenario("on_tcp_test.feature", "pod to node tcp by node ip")
+def test_pod_to_node_tcp_by_node_ip():
+    pass
+
+
+@scenario("on_tcp_test.feature", "host network pod tcp to node")
+def test_host_network_pod_tcp_to_node():
     pass

@@ -60,6 +60,7 @@ def is_event_in_output(datatable, duration) -> tuple[bool, dict]:
 def process_dynamic_placeholders(data: dict) -> dict:
     replacements = {
         "<main_node_name>": get_cluster().main_node.name,
+        "<main_node_ip>": get_cluster().main_node.internal_ip,
     }
     for alias, pod in get_cluster().main_node.pods_by_alias.items():
         replacements[f"<{alias}_name>"] = pod.name
@@ -67,6 +68,9 @@ def process_dynamic_placeholders(data: dict) -> dict:
         replacements[f"<{alias}_uid>"] = pod.uid
         replacements[f"<{alias}_label_app>"] = pod.labels.get("app", "")
         replacements[f"<{alias}_container_id>"] = _container_id_u64(pod.container_id)
+        replacements[f"<{alias}_ip>"] = pod.ip
+    for alias, service in get_cluster().main_node.services_by_alias.items():
+        replacements[f"<{alias}_cluster_ip>"] = service.cluster_ip
     processed = {}
     for key, value in data.items():
         for placeholder, replacement in replacements.items():

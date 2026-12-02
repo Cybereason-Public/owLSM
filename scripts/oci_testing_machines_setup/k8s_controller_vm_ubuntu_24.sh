@@ -192,9 +192,9 @@ else
     echo "✗ Docker test failed"
 fi
 
-# Same image as kubernetes/kind/cluster.yaml. Pulled here so kind create does not download it on every job.
-echo "Pulling kind node image..."
-docker pull kindest/node:v1.37.0
+KIND_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../kubernetes/kind" && pwd)"
+echo "Building owlsm-kind-node:v1.37.0"
+docker build -t owlsm-kind-node:v1.37.0 -f "$KIND_DIR/node.Dockerfile" "$KIND_DIR"
 
 # Install kubectl, kind, Helm, and OCI CLI
 echo "[8/8] Installing kubectl, kind, Helm, and OCI CLI..."

@@ -27,6 +27,14 @@ class Pod:
     labels: dict[str, str] = field(default_factory=dict)
     container_name: str = ""
     container_id: str = ""
+    ip: str = ""
+
+
+@dataclass
+class Service:
+    name: str
+    namespace: str
+    cluster_ip: str
 
 
 class StdoutReader:
@@ -174,10 +182,12 @@ class StdoutReader:
 class Node:
     name: str
     ip: str
+    internal_ip: str = ""
     live_ssh_connection_to_node: Optional[paramiko.SSHClient] = None
     stdout_reader_thread: Optional[StdoutReader] = None
     pod_uid_to_pod_info: dict[str, Pod] = field(default_factory=dict)
     pods_by_alias: dict[str, Pod] = field(default_factory=dict)
+    services_by_alias: dict[str, Service] = field(default_factory=dict)
     test_pod_uid: str = ""
 
     def run_ssh_command(self, command: str, check: bool = True) -> str:
