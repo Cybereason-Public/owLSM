@@ -67,16 +67,16 @@ ENV CC=clang \
 
 WORKDIR /tmp
 
-# Build & install libbpf v1.5.0 (Ubuntu 20.04's libbpf 0.5 is too old)
-RUN git clone --depth=1 --branch v1.5.0 https://github.com/libbpf/libbpf.git && \
+# Build & install libbpf v1.8.0 (Ubuntu 20.04's libbpf 0.5 is too old)
+RUN git clone --depth=1 --branch v1.8.0 https://github.com/libbpf/libbpf.git && \
     make -C libbpf/src -j"$(nproc)" && \
     make -C libbpf/src install && \
     make -C libbpf/src install_uapi_headers && \
     ldconfig && \
     rm -rf libbpf
 
-# Build & install bpftool v7.5.0
-RUN git clone --depth=1 --branch v7.5.0 --recurse-submodules https://github.com/libbpf/bpftool.git && \
+# Build & install bpftool v7.8.1
+RUN git clone --depth=1 --branch v7.8.1 --recurse-submodules https://github.com/libbpf/bpftool.git && \
     make -C bpftool/src -j"$(nproc)" && \
     install -m 0755 bpftool/src/bpftool /usr/local/bin/bpftool && \
     rm -rf bpftool
