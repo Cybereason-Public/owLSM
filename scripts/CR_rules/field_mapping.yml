@@ -80,6 +80,16 @@ fields:
   event.destination.ip: network.destination_ip
   event.destination.port: network.destination_port
   event.network.direction: network.direction
+# when event logsource.event.action == file_renamed:
+    # event.file.path: rename.source_file.path
+    # event.file.name: rename.source_file.filename
+    # event.file.uid: rename.source_file.owner.uid
+    # event.file.gid: rename.source_file.owner.gid
+    # event.file.mode: rename.source_file.mode
+    # event.file.suid: rename.source_file.suid
+    # event.file.sgid: rename.source_file.sgid
+    # event.file.nlink: rename.source_file.nlink
+    # event.file.type: rename.source_file.type
 
 enums:
   UNSPECIFIED: UNKNOWN_FILE_TYPE

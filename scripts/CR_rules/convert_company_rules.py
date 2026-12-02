@@ -37,6 +37,36 @@ class FieldMappingConverter:
         if "detection" not in rule_data or not isinstance(rule_data["detection"], dict):
             return
         apply_field_mapping_to_detection(rule_data["detection"], mapping)
+        if rule_data.get("events") == ["RENAME"]:
+            FieldMappingConverter._rewrite_rename_source_fields(rule_data["detection"])
+
+    @staticmethod
+    def _rewrite_rename_source_fields(detection: Dict[str, Any]) -> None:
+        for selection_name, selection_value in detection.items():
+            if selection_name == "condition":
+                continue
+            if isinstance(selection_value, dict):
+                detection[selection_name] = FieldMappingConverter._rewrite_selection_fields(selection_value)
+            elif isinstance(selection_value, list):
+                detection[selection_name] = [
+                    FieldMappingConverter._rewrite_selection_fields(entry) if isinstance(entry, dict) else entry
+                    for entry in selection_value
+                ]
+
+    @staticmethod
+    def _rewrite_selection_fields(item: Dict[str, Any]) -> Dict[str, Any]:
+        prefix = "target.file."
+        replacement = "rename.source_file."
+        rewritten: Dict[str, Any] = {}
+        for field_key, values in item.items():
+            parts = field_key.split("|")
+            if parts[0].startswith(prefix):
+                parts[0] = replacement + parts[0][len(prefix):]
+            has_fieldref = any(part.lower() == "fieldref" for part in parts[1:])
+            if has_fieldref and isinstance(values, str) and values.startswith(prefix):
+                values = replacement + values[len(prefix):]
+            rewritten["|".join(parts)] = values
+        return rewritten
 
     @staticmethod
     def load(mapping_path: Path) -> Any:
