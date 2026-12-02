@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: owlsm-tcp-hostnet
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: owlsm-tcp-hostnet-client
+  namespace: owlsm-tcp-hostnet
+  labels:
+    app: owlsm-tcp-hostnet-client
+    owlsm-automation: pod
+  annotations:
+    owlsm/alias: tcp_hostnet_client
+spec:
+  hostNetwork: true
+  dnsPolicy: ClusterFirstWithHostNet
+  nodeName: <main_node_name>
+  restartPolicy: Always
+  terminationGracePeriodSeconds: 1
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: owlsm-tcp-hostnet-client
+      image: busybox:1.36
+      imagePullPolicy: IfNotPresent
+      command:
+        - /bin/sleep
+        - infinity

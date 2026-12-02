@@ -54,6 +54,12 @@ else
     exit 1
 fi
 
+# Keep the tag in sync with kubernetes/kind/cluster.yaml. The base image is
+# kindest/node:v1.37.0; node.Dockerfile adds python3 so nodes start with it.
+KIND_NODE_IMAGE="owlsm-kind-node:v1.37.0"
+echo "Building kind node image $KIND_NODE_IMAGE"
+docker build -t "$KIND_NODE_IMAGE" -f "$SCRIPT_DIR/node.Dockerfile" "$SCRIPT_DIR"
+
 if kind get clusters 2>/dev/null | grep -qx "$CLUSTER_NAME"; then
     echo "Reusing existing kind cluster '$CLUSTER_NAME'"
     actual_node_count="$(kind get nodes --name "$CLUSTER_NAME" | wc -l)"
