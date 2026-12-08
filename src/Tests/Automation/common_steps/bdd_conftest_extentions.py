@@ -68,7 +68,12 @@ def save_log_files(scenario_name: str):
         log_storage_path = Path(system_globals.LOG_STORAGE_PATH) / system_globals.TESTS_START_TIME / scenario_name
         if not log_storage_path.exists():
             log_storage_path.mkdir(parents=True, exist_ok=True)
-        shutil.copy(system_globals.LOG_PATH, log_storage_path / system_globals.LOG_PATH.name)
-        shutil.copy(system_globals.OWLSM_OUTPUT_LOG, log_storage_path / system_globals.OWLSM_OUTPUT_LOG.name)
+        for log_file in (
+            system_globals.LOG_PATH,
+            system_globals.OWLSM_OUTPUT_LOG,
+            system_globals.OWLSM_LOGGER_LOG,
+        ):
+            if log_file.exists():
+                shutil.copy(log_file, log_storage_path / log_file.name)
     except Exception as e:
         logger.log_error(f"Failed to save log files: {e}")

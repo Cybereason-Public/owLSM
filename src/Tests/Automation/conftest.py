@@ -69,6 +69,7 @@ def pytest_bdd_before_scenario(request, feature, scenario):
         run_command_sync("echo 'first event'")
             
     except Exception as e:
+        # Pre-scenario failures intentionally skip save_log_files(): no logs relevant to the scenario exist yet.
         logger.log_error(f"Failed to clear OWLSM output log content: {e}")
         assert False, f"Failed to clear OWLSM output log content: {e}"
 
