@@ -126,12 +126,12 @@ def I_run_sudo_and_succeed(success):
             proc.terminate()
             
 
-@given(parsers.parse('I run the resource "{resource}" with arguments "{arguments}" sync'))
-@when(parsers.parse('I run the resource "{resource}" with arguments "{arguments}" sync'))
-@then(parsers.parse('I run the resource "{resource}" with arguments "{arguments}" sync'))
+@given(parsers.re(r'I run the resource "(?P<resource>[^"]*)" with arguments "(?P<arguments>[^"]*)" sync'))
+@when(parsers.re(r'I run the resource "(?P<resource>[^"]*)" with arguments "(?P<arguments>[^"]*)" sync'))
+@then(parsers.re(r'I run the resource "(?P<resource>[^"]*)" with arguments "(?P<arguments>[^"]*)" sync'))
 def I_run_the_resource_with_arguments_sync(resource, arguments):
     resource_path = system_globals.RESOURCES_PATH / resource
-    full_command = f"{resource_path} {arguments}"
+    full_command = f"{resource_path} {arguments}".strip()
     assert run_command_sync(full_command), f"Failed to run resource: {resource} with arguments: {arguments}"
 
 

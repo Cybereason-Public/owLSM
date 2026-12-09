@@ -317,6 +317,11 @@ struct {
 } helper_stack SEC(".maps");
 
 
+struct exec_argv_info {
+    const char *argv;
+    bool is_compat;
+};
+
 #ifndef DEFINE_MAPS
 extern
 #endif
@@ -324,8 +329,8 @@ struct {
     __uint(type, BPF_MAP_TYPE_HASH);
     __uint(max_entries, PID_MAX_LIMIT);
     __type(key, u32);
-    __type(value, struct command_line_t);
-} pid_to_exec_cmd_map SEC(".maps");
+    __type(value, struct exec_argv_info);
+} pid_to_exec_argv_map SEC(".maps");
 
 #ifndef DEFINE_MAPS
 extern

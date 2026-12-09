@@ -42,3 +42,14 @@ int BPF_PROG(probe_path_chmod, const struct path *path, umode_t mode)
     bpf_ringbuf_discard(event, 0);
     return 0;
 }
+
+#if defined(__TARGET_ARCH_x86)
+SEC("fentry/__x64_sys_execveat")
+int BPF_PROG(probe_x64_sys_execveat, const struct pt_regs *regs)
+{
+    // Force a ctx[0] load so the verifier runs btf_ctx_access() and rejects FWD pt_regs (<5.15.78).
+    const struct pt_regs *volatile p = regs;
+    (void)p;
+    return 0;
+}
+#endif

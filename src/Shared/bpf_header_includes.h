@@ -11,5 +11,6 @@
 
 #include <bpf/libbpf.h>
 #include <bpf/bpf.h>
+#include <bpf/btf.h>
 
 #endif // __KERNEL__

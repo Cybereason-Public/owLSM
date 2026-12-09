@@ -214,14 +214,38 @@ namespace owlsm
             bpf_program__set_autoload(m_skel->progs.chown_hook, false);
             bpf_program__set_autoload(m_skel->progs.chown_hook_2, false);
         }
+
+#if defined(__x86_64__)
+        bpf_program__set_autoload(m_skel->progs.handle_x64_sys_execveat, !m_ebpf_features.use_sys_enter_execveat_tracepoint);
+        bpf_program__set_autoload(m_skel->progs.handle_sys_enter_execveat, m_ebpf_features.use_sys_enter_execveat_tracepoint);
+        bpf_program__set_autoload(m_skel->progs.handle_ia32_compat_sys_execve, m_ebpf_features.ia32_compat_exec_available);
+        bpf_program__set_autoload(m_skel->progs.handle_ia32_compat_sys_execveat, m_ebpf_features.ia32_compat_exec_available);
+#elif defined(__aarch64__)
+        bpf_program__set_autoload(m_skel->progs.handle_arm64_compat_sys_execve, m_ebpf_features.arm64_compat_exec_available);
+        bpf_program__set_autoload(m_skel->progs.handle_arm64_compat_sys_execveat, m_ebpf_features.arm64_compat_exec_available);
+#else
+#error "Unsupported architecture for ProbeManager"
+#endif
     }
 
     void ProbeManager::setupLegacyExecHooks()
     {
         if (owlsm::globals::g_config.features.legacy_exec)
         {
-            bpf_program__set_autoload(m_skel->progs.handle_sys_enter_execve, false);
+#if defined(__x86_64__)
+            bpf_program__set_autoload(m_skel->progs.handle_x64_sys_execve, false);
+            bpf_program__set_autoload(m_skel->progs.handle_x64_sys_execveat, false);
             bpf_program__set_autoload(m_skel->progs.handle_sys_enter_execveat, false);
+            bpf_program__set_autoload(m_skel->progs.handle_ia32_compat_sys_execve, false);
+            bpf_program__set_autoload(m_skel->progs.handle_ia32_compat_sys_execveat, false);
+#elif defined(__aarch64__)
+            bpf_program__set_autoload(m_skel->progs.handle_arm64_sys_execve, false);
+            bpf_program__set_autoload(m_skel->progs.handle_arm64_sys_execveat, false);
+            bpf_program__set_autoload(m_skel->progs.handle_arm64_compat_sys_execve, false);
+            bpf_program__set_autoload(m_skel->progs.handle_arm64_compat_sys_execveat, false);
+#else
+#error "Unsupported architecture for ProbeManager"
+#endif
             bpf_program__set_autoload(m_skel->progs.bprm_creds_from_file, false);
             bpf_program__set_autoload(m_skel->progs.bprm_creds_from_file_2, false);
             return;

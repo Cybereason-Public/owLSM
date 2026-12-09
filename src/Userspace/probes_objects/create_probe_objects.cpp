@@ -12,15 +12,15 @@ namespace owlsm
 {
     ProbeManager CreateProbeObjects::createProbeManager(const ebpf_features& features)
     {
-        std::vector<std::shared_ptr<AbstractProbe>> probes = createProbes();
+        std::vector<std::shared_ptr<AbstractProbe>> probes = createProbes(features);
         removeUnavailableProbes(probes, features);
         return ProbeManager(std::move(probes), features);
     }
 
-    std::vector<std::shared_ptr<AbstractProbe>> CreateProbeObjects::createProbes()
+    std::vector<std::shared_ptr<AbstractProbe>> CreateProbeObjects::createProbes(const ebpf_features& features)
     {
         std::vector<std::shared_ptr<AbstractProbe>> probes;
-        addBasicProbes(probes);
+        addBasicProbes(probes, features);
         addFileMonitoringProbes(probes);
         addNetworkMonitoringProbes(probes);
         addShellCommandsMonitoringProbes(probes);
@@ -50,13 +50,17 @@ namespace owlsm
             probes.end());
     }
 
-    void CreateProbeObjects::addBasicProbes(std::vector<std::shared_ptr<AbstractProbe>>& probes)
+    void CreateProbeObjects::addBasicProbes(std::vector<std::shared_ptr<AbstractProbe>>& probes, const ebpf_features& features)
     {
-        probes.reserve(4);
+        probes.reserve(5);
         probes.push_back(std::make_shared<LsmProbe>(EXEC));
         probes.push_back(std::make_shared<FentryProbe>(FORK));
         probes.push_back(std::make_shared<FentryProbe>(EXIT));
-        probes.push_back(std::make_shared<TracepointProbe>());
+        probes.push_back(std::make_shared<FentryProbe>(EXEC, features));
+        if (features.use_sys_enter_execveat_tracepoint)
+        {
+            probes.push_back(std::make_shared<TracepointProbe>());
+        }
     }
 
     void CreateProbeObjects::addFileMonitoringProbes(std::vector<std::shared_ptr<AbstractProbe>>& probes)

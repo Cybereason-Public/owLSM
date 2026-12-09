@@ -7,6 +7,7 @@ VERSION        ?= 1.0.0
 
 # ---- Compiler ------------------------------------------------
 CC             := gcc
+CLANG          := clang
 # Match src/Userspace/Makefile (g++ on Ubuntu 20.04 does not accept -std=c++20).
 CXX            := clang++
 
@@ -35,7 +36,7 @@ FBR_DIR        := flatbuffer_reader
 # Executable lives inside FBR_DIR so the directory name does not clash with the binary.
 FBR_EXE        := $(FBR_DIR)/flatbuffer_reader
 
-TARGETS        := stdio_redirection related_process protected_process OOM_kill_me signal_sender ptrace_attacher $(FBR_EXE)
+TARGETS        := stdio_redirection related_process protected_process OOM_kill_me signal_sender ptrace_attacher rodata_exec_all_unmapped rodata_exec_args_unmapped rodata_exec_truncated_cmdline ia32_compat_exec arm64_compat_exec empty_argv_exec $(FBR_EXE)
 
 # ---- Build Rules ---------------------------------------------
 .PHONY: all clean
@@ -58,6 +59,24 @@ signal_sender: signal_sender.c
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
 ptrace_attacher: ptrace_attacher.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
+
+rodata_exec_all_unmapped: rodata_exec_all_unmapped.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
+
+rodata_exec_args_unmapped: rodata_exec_args_unmapped.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
+
+rodata_exec_truncated_cmdline: rodata_exec_truncated_cmdline.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
+
+ia32_compat_exec: ia32_compat_exec.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
+
+arm64_compat_exec: arm64_compat_exec.c
+	$(CLANG) --target=armv7a-linux-gnueabi -marm -msoft-float -ffreestanding -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-pie -static -nostdlib -fuse-ld=lld $(CFLAGS) $< -o $@
+
+empty_argv_exec: empty_argv_exec.c
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
 $(FBR_EXE): $(FBR_DIR)/flatbuffer_reader.cpp $(FBR_DIR)/flatbuffer_to_json.cpp

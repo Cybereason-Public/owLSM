@@ -81,9 +81,26 @@ all: $(BPF_SKEL) $(FEATURES_TEST_SKEL)
 verifier_end:
 	@rm -rf /sys/fs/bpf/dummy
 
+OPTIONAL_COMPAT_EXEC_HOOKS := __ia32_compat_sys_execve __ia32_compat_sys_execveat \
+                              __arm64_compat_sys_execve __arm64_compat_sys_execveat
+
 verifier_start: verifier_end $(BPF_MERGED_NO_LEGACY_EXEC)
 	@echo "==> Loading BPF programs for verification (without legacy exec)..."
-	bpftool prog loadall $(BPF_MERGED_NO_LEGACY_EXEC) /sys/fs/bpf/dummy
+	@OBJCOPY=$$(command -v llvm-objcopy || command -v objcopy); \
+	STRIP_ARGS=""; \
+	for sym in $(OPTIONAL_COMPAT_EXEC_HOOKS); do \
+		if ! grep -qw "$$sym" /proc/kallsyms; then \
+			STRIP_ARGS="$$STRIP_ARGS --remove-section=fentry/$$sym --remove-section=.relfentry/$$sym"; \
+		fi; \
+	done; \
+	if [ -n "$$STRIP_ARGS" ]; then \
+		TMP_OBJ=$$(mktemp /tmp/all_bpf_verifier.XXXXXX.o); \
+		trap 'rm -f "$$TMP_OBJ"' EXIT; \
+		$$OBJCOPY $$STRIP_ARGS $(BPF_MERGED_NO_LEGACY_EXEC) "$$TMP_OBJ"; \
+		bpftool prog loadall "$$TMP_OBJ" /sys/fs/bpf/dummy; \
+	else \
+		bpftool prog loadall $(BPF_MERGED_NO_LEGACY_EXEC) /sys/fs/bpf/dummy; \
+	fi
 
 generate_constants: $(CONSTANTS_H)
 

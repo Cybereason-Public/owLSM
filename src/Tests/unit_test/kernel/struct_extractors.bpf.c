@@ -93,9 +93,25 @@ struct {
     __type(value, struct get_cmd_from_user_argv_test);
 } get_cmd_from_user_argv_test_map SEC(".maps");
 
-SEC("tracepoint/syscalls/sys_enter_execve")
-int test_get_cmd_from_user_argv(struct trace_event_raw_sys_enter *ctx)
+#if defined(__TARGET_ARCH_x86)
+SEC("fentry/__x64_sys_execve")
+int BPF_PROG(test_get_cmd_from_user_argv, const struct pt_regs *regs)
 {
+    const struct exec_argv_info argv_info = {
+        .argv = (const char *)BPF_CORE_READ(regs, si),
+        .is_compat = false,
+    };
+#elif defined(__TARGET_ARCH_arm64)
+SEC("fentry/__arm64_sys_execve")
+int BPF_PROG(test_get_cmd_from_user_argv, const struct pt_regs *regs)
+{
+    const struct exec_argv_info argv_info = {
+        .argv = (const char *)BPF_CORE_READ(regs, regs[1]),
+        .is_compat = false,
+    };
+#else
+#error "Unsupported target architecture for struct_extractors.bpf.c"
+#endif
     u32 key = 0;
     struct get_cmd_from_user_argv_test *t = bpf_map_lookup_elem(&get_cmd_from_user_argv_test_map, &key);
     if (!t)
@@ -109,7 +125,7 @@ int test_get_cmd_from_user_argv(struct trace_event_raw_sys_enter *ctx)
         return 0;
     }
 
-    if (get_cmd_from_user_argv(&event->process.cmd, get_execve_argv_from_ctx(ctx)) != SUCCESS)
+    if (get_cmd_from_user_argv(&event->process.cmd, &argv_info) != SUCCESS)
     {
         goto end_unit_test;
     }
