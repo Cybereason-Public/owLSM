@@ -10,7 +10,6 @@ namespace owlsm::globals
     constexpr const char* LOG_FILE_NAME = "owlsm.log";
     constexpr const char* DB_FILE_NAME = "owlsm.db";
     constexpr const char* RESOURCES_DIR_NAME = "resources";
-    constexpr const char* TRACE_FS_SYSCALLS_DIR = "/sys/kernel/tracing/events/syscalls";
     constexpr const char* DEFAULT_HOST_PROC_DIR = "/proc";
     constexpr const char* KUBE_SYSTEM_NAMESPACE = "kube-system";
 

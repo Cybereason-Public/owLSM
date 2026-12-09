@@ -57,6 +57,7 @@ int BPF_PROG(exit_hook, long code)
     delete_shell_command_from_dead_process(event->process.unique_process_id);
     delete_process_from_alive_process_cache(pid);
     delete_pid_from_active_shell_pids(pid);
+    bpf_map_delete_elem(&pid_to_exec_argv_map, &pid);
     
     if(send_event)
     {

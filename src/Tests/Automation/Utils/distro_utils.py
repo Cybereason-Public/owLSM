@@ -37,3 +37,12 @@ def is_fedora_35() -> bool:
     except OSError:
         return False
     return os_release.get("ID", "").lower() == "fedora" and os_release.get("VERSION_ID", "") == "35"
+
+
+def has_kernel_symbol(symbol_name: str) -> bool:
+    with open("/proc/kallsyms", "r", encoding="utf-8") as f:
+        for line in f:
+            parts = line.split()
+            if len(parts) >= 3 and parts[2] == symbol_name:
+                return True
+    return False

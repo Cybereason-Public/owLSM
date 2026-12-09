@@ -1,8 +1,20 @@
 import pytest
 from pytest_bdd import scenario
-from Utils.distro_utils import is_fedora_35
+from Utils.distro_utils import is_fedora_35, has_kernel_symbol
 
 _chown_scenario = (lambda *args, **kwargs: lambda f: f) if is_fedora_35() else scenario
+_ia32_compat_exec_scenario = (
+    scenario if has_kernel_symbol("__ia32_compat_sys_execve") else (lambda *args, **kwargs: lambda f: f)
+)
+_ia32_compat_execveat_scenario = (
+    scenario if has_kernel_symbol("__ia32_compat_sys_execveat") else (lambda *args, **kwargs: lambda f: f)
+)
+_arm64_compat_exec_scenario = (
+    scenario if has_kernel_symbol("__arm64_compat_sys_execve") else (lambda *args, **kwargs: lambda f: f)
+)
+_arm64_compat_execveat_scenario = (
+    scenario if has_kernel_symbol("__arm64_compat_sys_execveat") else (lambda *args, **kwargs: lambda f: f)
+)
 from common_steps.file_steps import *
 from common_steps.process_steps import *
 from common_steps.event_steps import *
@@ -96,6 +108,34 @@ def test_blocked_exec():
 
 @scenario('on_exec_test.feature', 'complex_exec_rule__match_one_event_dont_match_other_events_due_to_not_and_condition')
 def test_complex_exec_rule__match_one_event_dont_match_other_events_due_to_not_and_condition():
+    pass
+
+@scenario('on_exec_test.feature', 'owlsm_exec_captures_cmdline_from_rodata_unmapped_page')
+def test_owlsm_exec_captures_cmdline_from_rodata_unmapped_page():
+    pass
+
+@scenario('on_exec_test.feature', 'owlsm_exec_truncates_long_cmdline_from_rodata_unmapped_page')
+def test_owlsm_exec_truncates_long_cmdline_from_rodata_unmapped_page():
+    pass
+
+@_ia32_compat_exec_scenario('on_exec_test.feature', 'ia32_compat_exec')
+def test_ia32_compat_exec():
+    pass
+
+@_ia32_compat_execveat_scenario('on_exec_test.feature', 'ia32_compat_execveat')
+def test_ia32_compat_execveat():
+    pass
+
+@_arm64_compat_exec_scenario('on_exec_test.feature', 'arm64_compat_exec')
+def test_arm64_compat_exec():
+    pass
+
+@_arm64_compat_execveat_scenario('on_exec_test.feature', 'arm64_compat_execveat')
+def test_arm64_compat_execveat():
+    pass
+
+@scenario('on_exec_test.feature', 'exec_with_empty_argv')
+def test_exec_with_empty_argv():
     pass
 
 @scenario('legacy_on_exec_test.feature', 'legacy_allowed_exec')

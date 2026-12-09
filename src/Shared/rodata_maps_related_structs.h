@@ -8,6 +8,9 @@
 struct ebpf_features {
     bool chown_hook_available;
     bool ringbuffer_map_value_available;
+    bool use_sys_enter_execveat_tracepoint;
+    bool ia32_compat_exec_available;
+    bool arm64_compat_exec_available;
 };
 
 struct printed_message {
