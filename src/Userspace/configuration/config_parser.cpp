@@ -64,6 +64,7 @@ namespace owlsm::config {
         if (auto it = j.find("network_monitoring"); it != j.end()) { fromJson(*it, o.network_monitoring); }
         if (auto it = j.find("shell_commands_monitoring"); it != j.end()) { fromJson(*it, o.shell_commands_monitoring); }
         if (auto it = j.find("anti_tampering"); it != j.end()) { fromJson(*it, o.anti_tampering); }
+        if (auto it = j.find("kernel_bugs_detection"); it != j.end()) { fromJson(*it, o.kernel_bugs_detection); }
         get_if_present(j, "legacy_exec", o.legacy_exec);
     }
 
@@ -77,6 +78,11 @@ namespace owlsm::config {
     {
         if (auto it = j.find("signals"); it != j.end()) { o.signals = get_enum<rule_action>(*it); }
         if (auto it = j.find("ptrace"); it != j.end()) { o.ptrace = get_enum<rule_action>(*it); }
+    }
+
+    void ConfigParser::fromJson(const nlohmann::json& j, KernelBugsDetectionConfig& o)
+    {
+        get_if_present(j, "enabled", o.enabled);
     }
 
     void ConfigParser::fromJson(const nlohmann::json& j, NetworkMonitoringConfig& o)

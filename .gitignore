@@ -3,6 +3,7 @@ build/
 *.o
 *.bpf.o
 src/Userspace/configuration/schema.inc
+src/Userspace/kernel_bugs/buggy_kernels_schema.inc
 src/Userspace/.obj/*
 src/Userspace/kubernetes/client_go/libowlsm_k8s.so
 src/Userspace/kubernetes/client_go/libowlsm_k8s.h

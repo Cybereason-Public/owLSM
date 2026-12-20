@@ -62,3 +62,9 @@ make clean                   # Clean build artifacts
 - Must run with root privileges.
 - Events and error messages received via ring buffer from eBPF programs
 
+---
+
+## Error Handling in `setup()`
+
+`main.cpp`'s `setup()` runs inside `safeSetup()`, which catches any exception, logs it, and exits. Any code called from `setup()` (directly or transitively) must **throw** on a failure that would leave owLSM running in a degraded or incorrect state, not just log-and-continue. Since that lets `owlsm` start up and run in a bad state. Example: failing to successfully read/parse an input file (owlsm.db, config, buggy_kernels.json,etc), should throw and cause owlsm to exit.
+

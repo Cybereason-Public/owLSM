@@ -1,0 +1,2280 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T15:04:30Z",
+  "bugs": {
+    "CVE-2025-21728": {
+      "title": "bpf_send_signal() sleep-in-atomic bug in non-preemptible context",
+      "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-21728",
+      "arches": [
+        "x86_64",
+        "aarch64"
+      ]
+    },
+    "CVE-2026-139332": {
+      "title": "bpf_send_signal() irq_work TOCTOU can drop SIGKILL",
+      "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139332",
+      "arches": [
+        "x86_64",
+        "aarch64"
+      ]
+    },
+    "KBUG-seccomp-uretprobe": {
+      "title": "seccomp blocks uretprobe syscall, killing monitored processes",
+      "ref_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=cf6cb56ef24410fb5308f9655087f1eddf4452e6",
+      "arches": [
+        "x86_64"
+      ]
+    }
+  },
+  "distros": {
+    "alma": {
+      "el9": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.0-70.13.1.el9_0",
+          "fixed": "5.14.0-611.5.1.el9_7"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.0-70.13.1.el9_0",
+          "fixed": null
+        }
+      ],
+      "el10": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0-55.9.1.el10_0",
+          "fixed": "6.12.0-124.8.1.el10_1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-55.9.1.el10_0",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0-55.9.1.el10_0",
+          "fixed": "6.12.0-211.50.1.el10_2"
+        }
+      ]
+    },
+    "alpine": {
+      "5.15-lts": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-r0",
+          "fixed": "5.15.204-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-r0",
+          "fixed": null
+        }
+      ],
+      "5.15-virt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-r0",
+          "fixed": "5.15.204-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-r0",
+          "fixed": null
+        }
+      ],
+      "6.1-lts": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.0-r0",
+          "fixed": "6.1.129-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.0-r0",
+          "fixed": null
+        }
+      ],
+      "6.1-virt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.0-r0",
+          "fixed": "6.1.129-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.0-r0",
+          "fixed": null
+        }
+      ],
+      "6.6-lts": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.6.2-r0",
+          "fixed": "6.6.76-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.6.2-r0",
+          "fixed": null
+        }
+      ],
+      "6.6-virt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.6.2-r0",
+          "fixed": "6.6.76-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.6.2-r0",
+          "fixed": null
+        }
+      ],
+      "6.12-lts": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0-r0",
+          "fixed": "6.12.13-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-r0",
+          "fixed": "6.12.119-r0"
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0-r0",
+          "fixed": "6.12.15-r0"
+        }
+      ],
+      "6.12-virt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0-r0",
+          "fixed": "6.12.13-r0"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-r0",
+          "fixed": "6.12.119-r0"
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0-r0",
+          "fixed": "6.12.15-r0"
+        }
+      ],
+      "6.18-lts": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.18.0-r0",
+          "fixed": "6.18.65-r0"
+        }
+      ],
+      "6.18-virt": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.18.0-r0",
+          "fixed": "6.18.65-r0"
+        }
+      ],
+      "7.3-lts": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.3-r0",
+          "fixed": "7.3.6-r0"
+        }
+      ],
+      "7.3-virt": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.3-r0",
+          "fixed": "7.3.6-r0"
+        }
+      ]
+    },
+    "amazon": {
+      "amzn2023-6.1": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.10-15.42.amzn2023",
+          "fixed": "6.1.129-138.220.amzn2023"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.10-15.42.amzn2023",
+          "fixed": null
+        }
+      ],
+      "amzn2023-6.12": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.8-1.23.amzn2023",
+          "fixed": "6.12.20-23.97.amzn2023"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.8-1.23.amzn2023",
+          "fixed": "6.12.120-145.218.amzn2023"
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.8-1.23.amzn2023",
+          "fixed": "6.12.20-23.97.amzn2023"
+        }
+      ],
+      "amzn2023-6.18": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.18.8-9.213.amzn2023",
+          "fixed": "6.18.65-130.183.amzn2023"
+        }
+      ]
+    },
+    "centos": {
+      "el9": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.0-1.el9",
+          "fixed": "5.14.0-598.el9"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.0-1.el9",
+          "fixed": null
+        }
+      ],
+      "el10": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0-30.el10",
+          "fixed": "6.12.0-103.el10"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-30.el10",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0-30.el10",
+          "fixed": "6.12.0-263.el10"
+        }
+      ]
+    },
+    "debian": {
+      "6.1": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.4-1",
+          "fixed": "6.1.129-1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.4-1",
+          "fixed": "6.1.194-1"
+        }
+      ],
+      "6.1~bpo11": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.12-1~bpo11+1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.12-1~bpo11+1",
+          "fixed": null
+        }
+      ],
+      "6.1~deb11": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.106-3~deb11u1",
+          "fixed": "6.1.129-1~deb11u1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.106-3~deb11u1",
+          "fixed": null
+        }
+      ],
+      "6.12": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.3-1",
+          "fixed": "6.12.13-1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.3-1",
+          "fixed": "6.12.120-1"
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.3-1",
+          "fixed": "6.12.15-1"
+        }
+      ],
+      "6.12~bpo12": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.9-1~bpo12+1",
+          "fixed": "6.12.22-1~bpo12+1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.9-1~bpo12+1",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.9-1~bpo12+1",
+          "fixed": "6.12.22-1~bpo12+1"
+        }
+      ],
+      "6.12~deb12": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.96-1~deb12u1",
+          "fixed": null
+        }
+      ],
+      "7.0": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.3-1",
+          "fixed": null
+        }
+      ],
+      "7.0~bpo13": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.4-1~bpo13+1",
+          "fixed": null
+        }
+      ],
+      "7.1": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.1.3-1",
+          "fixed": null
+        }
+      ],
+      "7.1~bpo13": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.1.3-1~bpo13+1",
+          "fixed": null
+        }
+      ],
+      "7.2": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.2.6-1",
+          "fixed": null
+        }
+      ],
+      "7.2~bpo13": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.2.6-1~bpo13+1",
+          "fixed": null
+        }
+      ],
+      "7.3": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.3-1",
+          "fixed": "7.3.6-1"
+        }
+      ],
+      "7.3~bpo13": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.4-1~bpo13+1",
+          "fixed": null
+        }
+      ]
+    },
+    "fedora": {
+      "5.14": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.0",
+          "fixed": null
+        }
+      ],
+      "5.15": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0",
+          "fixed": null
+        }
+      ],
+      "5.16": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.16.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.16.0",
+          "fixed": null
+        }
+      ],
+      "5.17": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.17.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.17.0",
+          "fixed": null
+        }
+      ],
+      "5.18": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.18.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.18.0",
+          "fixed": null
+        }
+      ],
+      "5.19": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0",
+          "fixed": null
+        }
+      ],
+      "6.0": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.0.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.0.0",
+          "fixed": null
+        }
+      ],
+      "6.1": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.0",
+          "fixed": null
+        }
+      ],
+      "6.2": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0",
+          "fixed": null
+        }
+      ],
+      "6.3": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.3.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.3.0",
+          "fixed": null
+        }
+      ],
+      "6.4": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.4.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0",
+          "fixed": null
+        }
+      ],
+      "6.5": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.1",
+          "fixed": null
+        }
+      ],
+      "6.6": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.6.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.6.0",
+          "fixed": null
+        }
+      ],
+      "6.7": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.7.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.7.0",
+          "fixed": null
+        }
+      ],
+      "6.8": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0",
+          "fixed": null
+        }
+      ],
+      "6.9": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.9.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.9.0",
+          "fixed": null
+        }
+      ],
+      "6.10": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.10.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.10.0",
+          "fixed": null
+        }
+      ],
+      "6.11": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0",
+          "fixed": null
+        }
+      ],
+      "6.12": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0",
+          "fixed": "6.12.13"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0",
+          "fixed": "6.12.14"
+        }
+      ],
+      "6.13": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.13.0",
+          "fixed": "6.13.2"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.13.0",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.13.0",
+          "fixed": "6.13.3"
+        }
+      ],
+      "6.14": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0",
+          "fixed": null
+        }
+      ],
+      "6.15": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.15.0",
+          "fixed": null
+        }
+      ],
+      "6.16": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.16.0",
+          "fixed": null
+        }
+      ],
+      "6.17": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0",
+          "fixed": null
+        }
+      ],
+      "6.18": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.18.0",
+          "fixed": "6.18.65"
+        }
+      ],
+      "6.19": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.19.0",
+          "fixed": null
+        }
+      ],
+      "7.0": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0",
+          "fixed": null
+        }
+      ],
+      "7.1": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.1.0",
+          "fixed": null
+        }
+      ],
+      "7.2": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.2.0",
+          "fixed": null
+        }
+      ],
+      "7.3": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.0",
+          "fixed": "7.3.6"
+        }
+      ]
+    },
+    "opensuse": {
+      "150600-default": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.4.0-150600.21",
+          "fixed": "6.4.0-150600.23.42"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-150600.21",
+          "fixed": null
+        }
+      ],
+      "160000-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160000.9",
+          "fixed": null
+        }
+      ],
+      "160000-default": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160000.5",
+          "fixed": null
+        }
+      ],
+      "160000-rt": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160000.5",
+          "fixed": null
+        }
+      ],
+      "160100-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160100.9",
+          "fixed": null
+        }
+      ],
+      "160100-default": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160100.9",
+          "fixed": null
+        }
+      ],
+      "160100-rt": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160100.9",
+          "fixed": null
+        }
+      ]
+    },
+    "oracle": {
+      "el8-uek7": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-0.30.19.el8uek",
+          "fixed": "5.15.0-308.179.3.el8uek"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-0.30.19.el8uek",
+          "fixed": null
+        }
+      ],
+      "el9": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.0-70.13.1.0.3.el9_0",
+          "fixed": "5.14.0-611.5.1.el9_7"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.0-70.13.1.0.3.el9_0",
+          "fixed": null
+        }
+      ],
+      "el9-uek7": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-0.30.19.el9uek",
+          "fixed": "5.15.0-308.179.3.el9uek"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-0.30.19.el9uek",
+          "fixed": null
+        }
+      ],
+      "el9-uek8": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0-0.6.5.el9uek",
+          "fixed": "6.12.0-0.13.11.el9uek"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-0.6.5.el9uek",
+          "fixed": "6.12.0-209.119.7.el9uek"
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0-0.6.5.el9uek",
+          "fixed": "6.12.0-0.20.20.el9uek"
+        }
+      ],
+      "el10": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0-55.9.1.0.1.el10_0",
+          "fixed": "6.12.0-124.8.1.el10_1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-55.9.1.0.1.el10_0",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0-55.9.1.0.1.el10_0",
+          "fixed": "6.12.0-211.50.1.el10_2"
+        }
+      ],
+      "el10-uek8": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-100.28.2.el10uek",
+          "fixed": "6.12.0-209.119.7.el10uek"
+        }
+      ]
+    },
+    "rocky": {
+      "el9": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.0-70.13.1.el9_0",
+          "fixed": "5.14.0-611.5.1.el9_7"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.0-70.13.1.el9_0",
+          "fixed": null
+        }
+      ],
+      "el10": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.12.0-55.11.1.el10_0",
+          "fixed": "6.12.0-124.8.1.el10_1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-55.11.1.el10_0",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.12.0-55.11.1.el10_0",
+          "fixed": "6.12.0-211.50.1.el10_2"
+        }
+      ]
+    },
+    "sles": {
+      "150400-default": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.21-150400.22",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.21-150400.22",
+          "fixed": null
+        }
+      ],
+      "150400-rt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.21-150400.13",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.21-150400.13",
+          "fixed": null
+        }
+      ],
+      "150500-default": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.21-150500.53",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.21-150500.53",
+          "fixed": null
+        }
+      ],
+      "150500-rt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.14.21-150500.11",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.14.21-150500.11",
+          "fixed": null
+        }
+      ],
+      "150600-default": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.4.0-150600.21",
+          "fixed": "6.4.0-150600.23.42"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-150600.21",
+          "fixed": null
+        }
+      ],
+      "150700-default": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-150700.51",
+          "fixed": null
+        }
+      ],
+      "150700-rt": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-150700.5",
+          "fixed": null
+        }
+      ],
+      "160000-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160000.5",
+          "fixed": null
+        }
+      ],
+      "160000-default": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160000.5",
+          "fixed": null
+        }
+      ],
+      "160000-rt": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160000.5",
+          "fixed": null
+        }
+      ],
+      "160100-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160100.7",
+          "fixed": null
+        }
+      ],
+      "160100-default": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160100.7",
+          "fixed": null
+        }
+      ],
+      "160100-rt": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160100.7",
+          "fixed": null
+        }
+      ],
+      "micro6.0-default": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.4.0-1",
+          "fixed": "6.4.0-26"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-1",
+          "fixed": null
+        }
+      ],
+      "micro6.0-rt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.4.0-25",
+          "fixed": "6.4.0-28"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-25",
+          "fixed": null
+        }
+      ],
+      "micro6.1-default": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.4.0-10",
+          "fixed": "6.4.0-28"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-10",
+          "fixed": null
+        }
+      ],
+      "micro6.1-rt": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.4.0-25",
+          "fixed": "6.4.0-28"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.4.0-25",
+          "fixed": null
+        }
+      ],
+      "micro6.2-default": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.12.0-160000.5",
+          "fixed": null
+        }
+      ]
+    },
+    "ubuntu": {
+      "5.15-aws": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1002.4",
+          "fixed": "5.15.0-1084.91"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1002.4",
+          "fixed": null
+        }
+      ],
+      "5.15-azure": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1001.2",
+          "fixed": "5.15.0-1089.98"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1001.2",
+          "fixed": null
+        }
+      ],
+      "5.15-gcp": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1001.3",
+          "fixed": "5.15.0-1083.92"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1001.3",
+          "fixed": null
+        }
+      ],
+      "5.15-generic": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-17.17",
+          "fixed": "5.15.0-140.150"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-17.17",
+          "fixed": null
+        }
+      ],
+      "5.15-gke": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1002.2",
+          "fixed": "5.15.0-1081.87"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "5.15-ibm": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1002.2",
+          "fixed": "5.15.0-1076.79"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "5.15-kvm": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1002.2",
+          "fixed": "5.15.0-1080.85"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "5.15-lowlatency": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-22.22",
+          "fixed": "5.15.0-140.150"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-22.22",
+          "fixed": null
+        }
+      ],
+      "5.15-nvidia": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1005.5",
+          "fixed": "5.15.0-1078.79"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1005.5",
+          "fixed": null
+        }
+      ],
+      "5.15-oracle": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.15.0-1001.3",
+          "fixed": "5.15.0-1081.87"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.15.0-1001.3",
+          "fixed": null
+        }
+      ],
+      "5.17-oem": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.17.0-1003.3",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.17.0-1003.3",
+          "fixed": null
+        }
+      ],
+      "5.19-aws~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1019.20~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1019.20~22.04.1",
+          "fixed": null
+        }
+      ],
+      "5.19-azure~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1020.21~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1020.21~22.04.1",
+          "fixed": null
+        }
+      ],
+      "5.19-gcp~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1020.22~22.04.2",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1020.22~22.04.2",
+          "fixed": null
+        }
+      ],
+      "5.19-generic": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-50.50",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-50.50",
+          "fixed": null
+        }
+      ],
+      "5.19-generic~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-28.29~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-28.29~22.04.1",
+          "fixed": null
+        }
+      ],
+      "5.19-lowlatency": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1030.30",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1030.30",
+          "fixed": null
+        }
+      ],
+      "5.19-lowlatency~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1017.18~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1017.18~22.04.1",
+          "fixed": null
+        }
+      ],
+      "5.19-nvidia": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1007.7",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1007.7",
+          "fixed": null
+        }
+      ],
+      "5.19-oracle": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1027.30",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1027.30",
+          "fixed": null
+        }
+      ],
+      "5.19-oracle~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "5.19.0-1022.25~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "5.19.0-1022.25~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.0-oem": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.0.0-1006.6",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.0.0-1006.6",
+          "fixed": null
+        }
+      ],
+      "6.1-oem": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.1.0-1004.4",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.1.0-1004.4",
+          "fixed": null
+        }
+      ],
+      "6.2-aws~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-1005.5~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-1005.5~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.2-azure~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-1005.5~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-1005.5~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.2-gcp~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-1009.9~22.04.3",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-1009.9~22.04.3",
+          "fixed": null
+        }
+      ],
+      "6.2-generic~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-25.25~22.04.2",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-25.25~22.04.2",
+          "fixed": null
+        }
+      ],
+      "6.2-lowlatency~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-1008.8~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-1008.8~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.2-nvidia": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-1009.9",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-1009.9",
+          "fixed": null
+        }
+      ],
+      "6.2-nvidia~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-1003.3~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-1003.3~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.2-oracle~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.2.0-1013.13~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.2.0-1013.13~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.5-aws~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-1008.8~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-1008.8~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.5-azure~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-1007.7~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-1007.7~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.5-gcp~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-1010.10~22.04.3",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-1010.10~22.04.3",
+          "fixed": null
+        }
+      ],
+      "6.5-generic~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-14.14~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-14.14~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.5-lowlatency~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-14.14.1~22.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-14.14.1~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.5-nvidia": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-1004.4",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-1004.4",
+          "fixed": null
+        }
+      ],
+      "6.5-oem": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-1003.3",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-1003.3",
+          "fixed": null
+        }
+      ],
+      "6.5-oracle~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.5.0-1013.13~22.04.4",
+          "fixed": null
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.5.0-1013.13~22.04.4",
+          "fixed": null
+        }
+      ],
+      "6.8-aws": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1001.1",
+          "fixed": "6.8.0-1032.34"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "6.8-aws~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1009.9~22.04.2",
+          "fixed": "6.8.0-1032.34~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1009.9~22.04.2",
+          "fixed": null
+        }
+      ],
+      "6.8-azure": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1001.1",
+          "fixed": "6.8.0-1034.39"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "6.8-azure~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1008.8~22.04.1",
+          "fixed": "6.8.0-1034.39~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1008.8~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.8-gcp": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1002.2",
+          "fixed": "6.8.0-1033.35"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "6.8-gcp~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1010.11~22.04.1",
+          "fixed": "6.8.0-1033.35~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1010.11~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.8-generic": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-11.11",
+          "fixed": "6.8.0-64.67"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-11.11",
+          "fixed": null
+        }
+      ],
+      "6.8-generic~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-38.38~22.04.1",
+          "fixed": "6.8.0-64.67~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-38.38~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.8-gke": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1003.5",
+          "fixed": "6.8.0-1028.32"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1003.5",
+          "fixed": null
+        }
+      ],
+      "6.8-ibm": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1001.1",
+          "fixed": "6.8.0-1029.29"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "6.8-ibm~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1008.8~22.04.1",
+          "fixed": "6.8.0-1029.29~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1008.8~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.8-lowlatency": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-7.7.1",
+          "fixed": "6.8.0-64.67.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-7.7.1",
+          "fixed": null
+        }
+      ],
+      "6.8-lowlatency~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-38.38.1~22.04.2",
+          "fixed": "6.8.0-64.67.1~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-38.38.1~22.04.2",
+          "fixed": null
+        }
+      ],
+      "6.8-nvidia": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1007.7",
+          "fixed": "6.8.0-1031.34"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1007.7",
+          "fixed": null
+        }
+      ],
+      "6.8-nvidia~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1008.8~22.04.1",
+          "fixed": "6.8.0-1031.34~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1008.8~22.04.1",
+          "fixed": null
+        }
+      ],
+      "6.8-oem": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1003.3",
+          "fixed": "6.8.0-1031.31"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1003.3",
+          "fixed": null
+        }
+      ],
+      "6.8-oracle": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1001.1",
+          "fixed": "6.8.0-1029.30"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "6.8-oracle~22.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.8.0-1006.6~22.04.3",
+          "fixed": "6.8.0-1029.30~22.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.8.0-1006.6~22.04.3",
+          "fixed": null
+        }
+      ],
+      "6.11-aws": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1002.2",
+          "fixed": "6.11.0-1014.15"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1002.2",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1002.2",
+          "fixed": "6.11.0-1011.12"
+        }
+      ],
+      "6.11-aws~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1014.15~24.04.1",
+          "fixed": null
+        }
+      ],
+      "6.11-azure": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1003.3",
+          "fixed": "6.11.0-1015.15"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1003.3",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1003.3",
+          "fixed": "6.11.0-1012.12"
+        }
+      ],
+      "6.11-azure~24.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1008.8~24.04.1",
+          "fixed": "6.11.0-1015.15~24.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1008.8~24.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1008.8~24.04.1",
+          "fixed": "6.11.0-1012.12~24.04.1"
+        }
+      ],
+      "6.11-gcp": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1001.1",
+          "fixed": "6.11.0-1015.15"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1001.1",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1001.1",
+          "fixed": "6.11.0-1011.11"
+        }
+      ],
+      "6.11-gcp~24.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1006.6~24.04.2",
+          "fixed": "6.11.0-1015.15~24.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1006.6~24.04.2",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1006.6~24.04.2",
+          "fixed": "6.11.0-1011.11~24.04.1"
+        }
+      ],
+      "6.11-generic": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-7.7",
+          "fixed": "6.11.0-26.26"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-7.7",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-7.7",
+          "fixed": "6.11.0-21.21"
+        }
+      ],
+      "6.11-generic~24.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-17.17~24.04.2",
+          "fixed": "6.11.0-26.26~24.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-17.17~24.04.2",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-17.17~24.04.2",
+          "fixed": "6.11.0-21.21~24.04.1"
+        }
+      ],
+      "6.11-lowlatency": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1002.2",
+          "fixed": "6.11.0-1014.15"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1002.2",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1002.2",
+          "fixed": "6.11.0-1011.12"
+        }
+      ],
+      "6.11-lowlatency~24.04": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1009.10~24.04.1",
+          "fixed": "6.11.0-1014.15~24.04.1"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1009.10~24.04.1",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1009.10~24.04.1",
+          "fixed": "6.11.0-1011.12~24.04.1"
+        }
+      ],
+      "6.11-nvidia": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1002.2",
+          "fixed": "6.11.0-1010.10"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1002.2",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1002.2",
+          "fixed": "6.11.0-1007.7"
+        }
+      ],
+      "6.11-oem": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1007.7",
+          "fixed": "6.11.0-1022.22"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1007.7",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1007.7",
+          "fixed": "6.11.0-1017.17"
+        }
+      ],
+      "6.11-oracle": [
+        {
+          "bug": "CVE-2025-21728",
+          "introduced": "6.11.0-1004.4",
+          "fixed": "6.11.0-1016.17"
+        },
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.11.0-1004.4",
+          "fixed": null
+        },
+        {
+          "bug": "KBUG-seccomp-uretprobe",
+          "introduced": "6.11.0-1004.4",
+          "fixed": "6.11.0-1013.14"
+        }
+      ],
+      "6.14-aws": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1003.3",
+          "fixed": null
+        }
+      ],
+      "6.14-aws~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1007.7~24.04.1",
+          "fixed": null
+        }
+      ],
+      "6.14-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "6.14-azure~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1010.10~24.04.1",
+          "fixed": null
+        }
+      ],
+      "6.14-gcp": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "6.14-gcp~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1007.7~24.04.1",
+          "fixed": null
+        }
+      ],
+      "6.14-generic": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-7.7",
+          "fixed": null
+        }
+      ],
+      "6.14-generic~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-24.24~24.04.3",
+          "fixed": null
+        }
+      ],
+      "6.14-nvidia": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1005.5",
+          "fixed": null
+        }
+      ],
+      "6.14-oem": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1004.4",
+          "fixed": null
+        }
+      ],
+      "6.14-oracle": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "6.14-oracle~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.14.0-1007.7~24.04.1",
+          "fixed": null
+        }
+      ],
+      "6.17-aws": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "6.17-aws~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1005.5~24.04.2",
+          "fixed": null
+        }
+      ],
+      "6.17-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "6.17-azure~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1008.8~24.04.1",
+          "fixed": null
+        }
+      ],
+      "6.17-gcp": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "6.17-gcp~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1004.4~24.04.3",
+          "fixed": null
+        }
+      ],
+      "6.17-generic": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-3.3",
+          "fixed": null
+        }
+      ],
+      "6.17-generic~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-14.14~24.04.1",
+          "fixed": null
+        }
+      ],
+      "6.17-nvidia": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1004.4",
+          "fixed": null
+        }
+      ],
+      "6.17-oem": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1005.5",
+          "fixed": null
+        }
+      ],
+      "6.17-oracle": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "6.17-oracle~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "6.17.0-1004.4~24.04.2",
+          "fixed": null
+        }
+      ],
+      "7.0-aws": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "7.0-aws~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1007.7~24.04.2",
+          "fixed": null
+        }
+      ],
+      "7.0-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "7.0-azure~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1008.8~24.04.2",
+          "fixed": null
+        }
+      ],
+      "7.0-gcp": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "7.0-gcp~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1006.6~24.04.2",
+          "fixed": null
+        }
+      ],
+      "7.0-generic": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-7.7",
+          "fixed": null
+        }
+      ],
+      "7.0-generic~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-14.14~24.04.3",
+          "fixed": null
+        }
+      ],
+      "7.0-gke": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1002.3",
+          "fixed": null
+        }
+      ],
+      "7.0-ibm": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1002.2",
+          "fixed": null
+        }
+      ],
+      "7.0-nvidia": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1005.5",
+          "fixed": null
+        }
+      ],
+      "7.0-nvidia~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1013.13~24.04.1",
+          "fixed": null
+        }
+      ],
+      "7.0-oem": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1005.5",
+          "fixed": null
+        }
+      ],
+      "7.0-oracle": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "7.0-oracle~24.04": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.0.0-1006.6~24.04.3",
+          "fixed": null
+        }
+      ],
+      "7.3-aws": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "7.3-azure": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "7.3-gcp": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.0-1001.1",
+          "fixed": null
+        }
+      ],
+      "7.3-generic": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.0-5.5",
+          "fixed": null
+        }
+      ],
+      "7.3-oem": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.0-1004.4",
+          "fixed": null
+        }
+      ],
+      "7.3-oracle": [
+        {
+          "bug": "CVE-2026-139332",
+          "introduced": "7.3.0-1001.1",
+          "fixed": null
+        }
+      ]
+    }
+  }
+}
