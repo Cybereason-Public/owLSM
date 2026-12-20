@@ -1,7 +1,6 @@
 ---
 is_background: false
 name: unit-test-agent
-model: claude-4.5-opus-high-thinking
 description: Writes and analyzes unit tests. Use PROACTIVELY after any code changes that need test coverage. Also use when user explicitly asks to add, review, or analyze unit tests. Covers RulesGenerator (Python/pytest) and C++/eBPF unit tests (gtest).
 ---
 

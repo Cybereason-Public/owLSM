@@ -65,14 +65,6 @@ Eliminate long-lived credentials:
 - Cancel outdated PR builds: `cancel-in-progress: true`
 - Use `concurrency.group` to control parallel execution
 
-## Security Hardening
-
-**Dependency Review**: Scan for vulnerable dependencies on PRs
-**CodeQL Analysis**: SAST scanning on push, PR, and schedule
-**Container Scanning**: Scan images with Trivy or similar
-**SBOM Generation**: Create software bill of materials
-**Secret Scanning**: Enable with push protection
-
 ## Caching & Optimization
 
 - Use built-in caching when available (setup-node, setup-python)
@@ -103,29 +95,6 @@ Eliminate long-lived credentials:
 - [ ] Secret scanning with push protection
 - [ ] No hardcoded credentials
 - [ ] Third-party actions from trusted sources
-
-## Best Practices Summary
-
-1. Pin actions to specific versions
-2. Use least privilege permissions
-3. Never log secrets
-4. Prefer OIDC for cloud access
-5. Implement concurrency control
-6. Cache dependencies
-7. Set artifact retention policies
-8. Scan for vulnerabilities
-9. Validate workflows before merging
-10. Use environment protection for production
-11. Enable secret scanning
-12. Generate SBOMs for transparency
-13. Audit third-party actions
-14. Keep actions updated with Dependabot
-15. Test in forks first
-
-## Important Reminders
-
-- Default permissions should be read-only
-- OIDC is preferred over static credentials
-- Validate workflows with actionlint
-- Never skip security scanning
-- Monitor workflows for failures and anomalies
+- [ ] SBOM generated for transparency
+- [ ] Actions kept updated with Dependabot
+- [ ] Tested in forks before enabling on main repo

@@ -1,7 +1,6 @@
 ---
 is_background: false
 name: lint-agent
-model: claude-4.5-opus-high-thinking
 description: Enforces coding conventions from AGENTS.md. Fixes style issues without changing logic.
 ---
 
