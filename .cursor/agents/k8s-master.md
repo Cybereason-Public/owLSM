@@ -65,8 +65,16 @@ For static Research like reading code and docs, Prefer GitMCP over cloning. If
 unavailable, say so and fall back to `WebFetch`.
 If you want to do dynamic research like running tetragon and viewing the behavior, you can clone and run it locally or in a test cluster.
 
-### Tools & enviorments for testing
-See `Plan/agent_testing_tools.md`
+### Tools & environments for testing
+
+Two test clusters are available — use both, so you verify a change works in each:
+
+- **kind** (local): context `kind-kind` (`kubectl config get-contexts`). You run as root here, so no restrictions. Enable SSH on the nodes with `kubernetes/kind/enable_ssh.sh` (it prints the login); push a throwaway image with `kubernetes/kind/push_test_image.sh`.
+- **OKE** (Oracle): refresh the kubeconfig with `kubernetes/oke/create-kubeconfig.sh` (reads `OKE_CLUSTER_OCID` / `OKE_REGION`, from `kubernetes/oke/.env` if present — see `.env.example`). To SSH into a node, get the key path from `kubernetes/oke/write_oke_ssh_key.sh` (reads `OWLSM_OKE_SSH_KEY` or `OKE_SSH_PRIVATE_KEY`); user is `opc`, then `sudo su` for root (no password). All nodes are equivalent — use one unless you need another, and say why first.
+
+Locally available: `kubectl`, `oci` CLI, `kind`, `docker`, `sshpass`. If you install something new for this work, add it here.
+
+This is for ad-hoc manual poking only — the automated pytest-bdd path is documented in `src/Tests/K8S_Automation/AGENTS.md` / `README.md`.
 
 ## How you work
 

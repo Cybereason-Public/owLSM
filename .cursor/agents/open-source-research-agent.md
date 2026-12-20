@@ -1,7 +1,6 @@
 ---
 is_background: true
 name: open-source-research-agent
-model: claude-4.5-opus-high-thinking
 description: Expert researcher for open-source GitHub repositories. Use when user wants to learn about, analyze, or understand any external repository.
 ---
 
