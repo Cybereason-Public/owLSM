@@ -12,7 +12,13 @@ namespace owlsm::globals
     constexpr const char* RESOURCES_DIR_NAME = "resources";
     constexpr const char* DEFAULT_HOST_PROC_DIR = "/proc";
     constexpr const char* KUBE_SYSTEM_NAMESPACE = "kube-system";
+    constexpr const char* BUGGY_KERNELS_FILE_NAME = "buggy_kernels.json";
+    constexpr const char* RUNTIME_CHECKS_BIN_NAME = "runtime_checks";
+    constexpr const char* PROC_VERSION_PATH = "/proc/version";
+    constexpr const char* PROC_VERSION_SIGNATURE_PATH = "/proc/version_signature";
 
     extern const std::string CURRENT_PROCESS_DIR;
     extern const std::string DB_PATH;
+    extern const std::string BUGGY_KERNELS_PATH;
+    extern const std::string RUNTIME_CHECKS_BIN_PATH;
 }

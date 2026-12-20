@@ -32,6 +32,7 @@ private:
     void fromJson(const nlohmann::json& j, ShellCommandsMonitoringConfig& o);
     void fromJson(const nlohmann::json& j, AntiTamperingConfig& o);
     void fromJson(const nlohmann::json& j, AntiTamperingEventsConfig& o);
+    void fromJson(const nlohmann::json& j, KernelBugsDetectionConfig& o);
     void fromJson(const nlohmann::json& j, UserspaceConfig& o);
     void fromJson(const nlohmann::json& j, KernelConfig& o);
     void fromJson(const nlohmann::json& j, KubernetesConfig& o);

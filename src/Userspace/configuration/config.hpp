@@ -53,12 +53,18 @@ struct AntiTamperingConfig
     AntiTamperingEventsConfig events;
 };
 
+struct KernelBugsDetectionConfig
+{
+    bool enabled = true;
+};
+
 struct FeaturesConfig 
 {
     FileMonitoringConfig file_monitoring;
     NetworkMonitoringConfig network_monitoring;
     ShellCommandsMonitoringConfig shell_commands_monitoring;
     AntiTamperingConfig anti_tampering;
+    KernelBugsDetectionConfig kernel_bugs_detection;
     bool legacy_exec = false;
 };
 

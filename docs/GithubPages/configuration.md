@@ -42,6 +42,9 @@ See [How to generate a config](https://github.com/cybereason-labs/owLSM/blob/mai
                 "<a href="#features-anti_tampering-events-ptrace" class="code-link">ptrace</a>": "EXCLUDE_EVENT"
             }
         },
+        "<a href="#features-kernel_bugs_detection" class="code-link">kernel_bugs_detection</a>": {
+            "<a href="#features-kernel_bugs_detection-enabled" class="code-link">enabled</a>": true
+        },
         "<a href="#features-legacy_exec" class="code-link">legacy_exec</a>": false
     },
     "<a href="#userspace" class="code-link">userspace</a>": {
@@ -352,6 +355,34 @@ This feature defends protected processes from ptrace attach (write access).<br>
 - Ptrace attach attempts from the kernel, from pid 0/1, or from a protected process are ignored.<br>
 - Other ptrace attach attempts against protected processes are handled and a <code>PTRACE</code> event is emitted (action depends on the option you specify).<br><br>
 <strong>Options</strong> represents the action taken when an unprotected process tries to trace a protected process.<br>
+</div>
+
+<h3 id="features-kernel_bugs_detection" class="section-anchor">
+  <span class="section-path">features<span class="dot">.</span>kernel_bugs_detection</span>
+</h3>
+
+<div class="config-section">
+<div class="field-meta">
+<p><strong>Required:</strong> false</p>
+<p><strong>Default value:</strong> <code>is enabled by default</code></p>
+</div>
+
+Detects known kernel bugs on the host, that may destabilize owLSM features.  
+Logs them and possibly disables the affected owlsm features before the eBPF probes are attached (depends on the bug).
+</div>
+
+<h3 id="features-kernel_bugs_detection-enabled" class="section-anchor">
+  <span class="section-path">features<span class="dot">.</span>kernel_bugs_detection<span class="dot">.</span>enabled</span>
+</h3>
+
+<div class="config-section">
+<div class="field-meta">
+<p><strong>Required:</strong> false</p>
+<p><strong>Default value:</strong> <code>true</code></p>
+<p><strong>Options:</strong> <code>true</code>, <code>false</code></p>
+</div>
+
+Enable kernel bugs detection.<br>
 </div>
 
 <h3 id="features-legacy_exec" class="section-anchor">

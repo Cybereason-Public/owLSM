@@ -89,6 +89,15 @@
                         }
                     }
                 },
+                "kernel_bugs_detection": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        }
+                    }
+                },
                 "legacy_exec": {
                     "type": "boolean"
                 }

@@ -1,0 +1,110 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "owLSM Buggy Kernels Database Schema",
+    "type": "object",
+    "required": ["schema_version", "generated_at", "bugs", "distros"],
+    "additionalProperties": false,
+    "properties": {
+        "schema_version": {
+            "description": "Format version for forward/backward compatibility.",
+            "type": "integer",
+            "const": 1
+        },
+        "generated_at": {
+            "description": "UTC ISO-8601 timestamp when the database was generated (e.g. 2026-12-12T00:00:00Z).",
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "bugs": {
+            "description": "Metadata map keyed by bug_id (CVE or non-CVE identifier).",
+            "type": "object",
+            "additionalProperties": {
+                "$ref": "#/definitions/bug_metadata"
+            }
+        },
+        "distros": {
+            "description": "Per-distro map of kernel streams to affected [introduced, fixed) version ranges.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "alma": { "$ref": "#/definitions/distro_streams" },
+                "alpine": { "$ref": "#/definitions/distro_streams" },
+                "amazon": { "$ref": "#/definitions/distro_streams" },
+                "centos": { "$ref": "#/definitions/distro_streams" },
+                "debian": { "$ref": "#/definitions/distro_streams" },
+                "fedora": { "$ref": "#/definitions/distro_streams" },
+                "opensuse": { "$ref": "#/definitions/distro_streams" },
+                "oracle": { "$ref": "#/definitions/distro_streams" },
+                "rocky": { "$ref": "#/definitions/distro_streams" },
+                "sles": { "$ref": "#/definitions/distro_streams" },
+                "ubuntu": { "$ref": "#/definitions/distro_streams" }
+            }
+        }
+    },
+    "definitions": {
+        "ARCH": {
+            "type": "string",
+            "enum": ["x86_64", "aarch64"]
+        },
+        "bug_metadata": {
+            "type": "object",
+            "required": ["title", "ref_url", "arches"],
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ref_url": {
+                    "type": "string",
+                    "pattern": "^https?://.+"
+                },
+                "arches": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                        "$ref": "#/definitions/ARCH"
+                    }
+                }
+            }
+        },
+        "distro_streams": {
+            "description": "Map of stream identifier (e.g. '6.8-generic', '6.12~deb12', 'el9', 'amzn2023-6.12') to affected ranges.",
+            "type": "object",
+            "additionalProperties": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/definitions/bug_range"
+                }
+            }
+        },
+        "bug_range": {
+            "description": "Half-open affected version range [introduced, fixed). fixed=null means still unfixed at latest scanned version.",
+            "type": "object",
+            "required": ["bug", "introduced", "fixed"],
+            "additionalProperties": false,
+            "properties": {
+                "bug": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "introduced": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "fixed": {
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -218,6 +218,33 @@ TEST_F(ConfigParserTest, legacy_exec_defaults_to_false_and_is_parsed)
     EXPECT_TRUE(enabled_parser.getConfig().features.legacy_exec);
 }
 
+TEST_F(ConfigParserTest, kernel_bugs_detection_defaults_to_true_and_is_parsed)
+{
+    const std::string schema_str(reinterpret_cast<const char*>(g_schema_json), g_schema_json_len);
+
+    owlsm::config::ConfigParser default_parser(std::string(CONFIG_JSON_ONLY_FEATURES_4), schema_str);
+    EXPECT_TRUE(default_parser.getConfig().features.kernel_bugs_detection.enabled);
+
+    owlsm::config::ConfigParser empty_object_parser(R"({"features": {"kernel_bugs_detection": {}}})", schema_str);
+    EXPECT_TRUE(empty_object_parser.getConfig().features.kernel_bugs_detection.enabled);
+
+    owlsm::config::ConfigParser disabled_parser(R"({"features": {"kernel_bugs_detection": {"enabled": false}}})", schema_str);
+    EXPECT_FALSE(disabled_parser.getConfig().features.kernel_bugs_detection.enabled);
+
+    owlsm::config::ConfigParser enabled_parser(R"({"features": {"kernel_bugs_detection": {"enabled": true}}})", schema_str);
+    EXPECT_TRUE(enabled_parser.getConfig().features.kernel_bugs_detection.enabled);
+}
+
+TEST_F(ConfigParserTest, kernel_bugs_detection_rejects_invalid_keys_and_types)
+{
+    const std::string schema_str(reinterpret_cast<const char*>(g_schema_json), g_schema_json_len);
+
+    EXPECT_ANY_THROW(owlsm::config::ConfigParser(R"({"features": {"kernel_bugs_detection": {"enabled": "false"}}})", schema_str));
+    EXPECT_ANY_THROW(owlsm::config::ConfigParser(R"({"features": {"kernel_bugs_detection": {"enabled": 0}}})", schema_str));
+    EXPECT_ANY_THROW(owlsm::config::ConfigParser(R"({"features": {"kernel_bugs_detection": {"unknown_key": true}}})", schema_str));
+    EXPECT_ANY_THROW(owlsm::config::ConfigParser(R"({"features": {"kernel_bugs_detection": true}})", schema_str));
+}
+
 TEST_F(ConfigParserTest, kubernetes_fields_are_parsed_and_default_disabled)
 {
     const std::string schema_str(reinterpret_cast<const char*>(g_schema_json), g_schema_json_len);
