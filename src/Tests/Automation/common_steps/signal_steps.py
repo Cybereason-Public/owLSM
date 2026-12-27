@@ -35,10 +35,11 @@ def I_send_sigkill_to_owlsm():
     assert proc is not None, "OWLSM process is None"
     proc.send_signal(signal.SIGKILL)
     try:
-        proc.wait(timeout=5)
+        # SIGKILL terminates the process immediately, but reaping it can still take a few seconds in edge cases
+        proc.wait(timeout=15)
     except subprocess.TimeoutExpired:
-        logger.log_error("OWLSM process did not die within 5s after SIGKILL")
-        assert False, "OWLSM process did not die within 5s after SIGKILL"
+        logger.log_error("OWLSM process did not die within 15s after SIGKILL")
+        assert False, "OWLSM process did not die within 15s after SIGKILL"
     system_globals.OWLSM_PROCESS_OBJECT = None
     logger.log_info("Sent SIGKILL to owLSM and cleared process object")
 

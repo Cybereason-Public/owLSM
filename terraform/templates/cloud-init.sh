@@ -214,6 +214,17 @@ if command -v apt-get &> /dev/null; then
     apt-get install -y libicu-dev libssl-dev
 fi
 
+# installdependencies.sh only recognizes RPM-family systems via /etc/redhat-release,
+# which Amazon Linux doesn't ship (AL2023 is RPM-based but not a RHEL rebuild), so
+# there it prints "Can't detect current OS type" and exits 1 without installing
+# anything -- silently skipped here by the `|| log_warn` below. Pre-install the
+# same packages it would otherwise install via yum/dnf, so config.sh finds a
+# working .NET runtime.
+if [ -e /etc/os-release ] && grep -qE '^ID="?amzn"?' /etc/os-release; then
+    log_info "Pre-installing .NET runtime dependencies for Amazon Linux..."
+    dnf install -y libicu openssl-libs krb5-libs zlib lttng-ust
+fi
+
 log_info "Installing runner dependencies..."
 "$RUNNER_DIR/bin/installdependencies.sh" || log_warn "installdependencies.sh exited with errors (non-fatal, continuing)"
 
