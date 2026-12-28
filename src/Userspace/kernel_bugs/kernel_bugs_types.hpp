@@ -1,5 +1,7 @@
 #pragma once
 
+#include "rodata_maps_related_structs.h"
+
 #include <array>
 #include <functional>
 #include <map>
@@ -10,13 +12,6 @@
 
 namespace owlsm::kernel_bugs
 {
-
-enum class BugStatus
-{
-    NOT_AFFECTED,
-    AFFECTED,
-    UNKNOWN
-};
 
 enum class Arch
 {
@@ -79,10 +74,10 @@ struct KernelBug
 {
     std::string title;
     std::string ref_url;
-    BugStatus status = BugStatus::UNKNOWN;
+    BugStatus status = BUG_STATUS_UNKNOWN;
 
-    bool isNotAffected() const { return status == BugStatus::NOT_AFFECTED; }
-    bool isAffected() const { return status == BugStatus::AFFECTED; }
+    bool isNotAffected() const { return status == BUG_STATUS_NOT_AFFECTED; }
+    bool isAffected() const { return status == BUG_STATUS_AFFECTED; }
 };
 
 struct KernelBugs

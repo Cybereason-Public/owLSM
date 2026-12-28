@@ -2,7 +2,6 @@
 #include "globals/global_objects.hpp"
 #include "log_levels_enum.h"
 #include "rodata_maps_related_structs.h"
-#include "all_bpf.skel.h"
 #include "probes_objects/uprobe_probe.hpp"
 #include "shell_detection/shell_binary_info_extractor.hpp"
 

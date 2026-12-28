@@ -18,6 +18,8 @@ KERNEL_TESTS_DIR   := $(CURDIR)/kernel
 USERSPACE_TESTS_DIR := $(CURDIR)/userspace
 SCHEMA_INC          := $(USERSPACE_SRC_DIR)/configuration/schema.inc
 BUGGY_KERNELS_SCHEMA_INC := $(USERSPACE_SRC_DIR)/kernel_bugs/buggy_kernels_schema.inc
+RUNTIME_CHECKS_BIN_SRC := $(USERSPACE_SRC_DIR)/kernel_bugs/runtime_checks/runtime_checks_bin.c
+RUNTIME_CHECKS_BIN := $(USERSPACE_SRC_DIR)/resources/runtime_checks
 OBJ_DIR             := .obj
 
 # ---- Compilers -----------------------------------------------
@@ -117,6 +119,8 @@ USERSPACE_IMPL_SRC := $(USERSPACE_SRC_DIR)/logger.cpp \
                       $(USERSPACE_SRC_DIR)/cmd_parser.cpp \
                       $(USERSPACE_SRC_DIR)/system_setup.cpp \
                       $(USERSPACE_SRC_DIR)/raii_temp_files.cpp \
+                      $(USERSPACE_SRC_DIR)/process_runner.cpp \
+                      $(USERSPACE_SRC_DIR)/check_bpf_feature_availability.cpp \
                       $(USERSPACE_SRC_DIR)/configuration/config_parser.cpp \
                       $(USERSPACE_SRC_DIR)/configuration/rules_parser.cpp \
                       $(USERSPACE_SRC_DIR)/rules_managment/rule_converter.cpp \
@@ -133,6 +137,10 @@ USERSPACE_IMPL_SRC := $(USERSPACE_SRC_DIR)/logger.cpp \
                       $(USERSPACE_SRC_DIR)/kernel_bugs/buggy_kernels_parser.cpp \
                       $(USERSPACE_SRC_DIR)/kernel_bugs/version_comparator.cpp \
                       $(USERSPACE_SRC_DIR)/kernel_bugs/machine_info_collector.cpp \
+                      $(USERSPACE_SRC_DIR)/kernel_bugs/kernel_bugs_evaluator.cpp \
+                      $(USERSPACE_SRC_DIR)/kernel_bugs/kernel_bugs_manager.cpp \
+                      $(USERSPACE_SRC_DIR)/kernel_bugs/runtime_checks/kbug_seccomp_uretprobe_check.cpp \
+                      $(USERSPACE_SRC_DIR)/kernel_bugs/runtime_checks/runtime_bug_checker.cpp \
                       $(USERSPACE_SRC_DIR)/shell_detection/shells_db.cpp \
                       $(USERSPACE_SRC_DIR)/shell_detection/shells_finder.cpp \
                       $(USERSPACE_SRC_DIR)/shell_detection/shell_binary_info_extractor.cpp \
@@ -160,7 +168,7 @@ TEST_BIN       := unit_tests
 # ---- Build Rules ---------------------------------------------
 .PHONY: all clean
 
-all: $(TEST_BIN)
+all: $(TEST_BIN) $(RUNTIME_CHECKS_BIN)
 
 # Generate schema.inc from schema.json
 $(SCHEMA_INC): $(USERSPACE_SRC_DIR)/configuration/schema.json
@@ -169,6 +177,11 @@ $(SCHEMA_INC): $(USERSPACE_SRC_DIR)/configuration/schema.json
 # Generate buggy_kernels_schema.inc from buggy_kernels_schema.json
 $(BUGGY_KERNELS_SCHEMA_INC): $(USERSPACE_SRC_DIR)/kernel_bugs/buggy_kernels_schema.json
 	cd $(USERSPACE_SRC_DIR)/kernel_bugs && cp -a buggy_kernels_schema.json g_buggy_kernels_schema.json && xxd -i g_buggy_kernels_schema.json > buggy_kernels_schema.inc && rm -f g_buggy_kernels_schema.json
+
+# Unoptimized, unstripped standalone binary used by KbugSeccompUretprobeCheck (Task 8).
+$(RUNTIME_CHECKS_BIN): $(RUNTIME_CHECKS_BIN_SRC)
+	@mkdir -p $(dir $@)
+	$(CC) -O0 -Wall -Wextra -o $@ $<
 
 # Compile BPF objects from kernel directory
 $(KERNEL_TESTS_DIR)/%.bpf.o: $(KERNEL_HDR_DIR)/%.bpf.c
@@ -217,6 +230,7 @@ clean:
 	$(RM) $(BPF_OBJ) $(ALL_BPF_OBJ) $(ALL_BPF_SKEL) $(TEST_BIN)
 	$(RM) $(SCHEMA_INC)
 	$(RM) $(BUGGY_KERNELS_SCHEMA_INC)
+	$(RM) $(RUNTIME_CHECKS_BIN)
 	$(RM) -r $(OBJ_DIR)
 	# Remove legacy .o files from older Makefile layouts (if any remain).
 	find $(KERNEL_TESTS_DIR) $(USERSPACE_TESTS_DIR) -type f -name '*.o' -delete 2>/dev/null || true

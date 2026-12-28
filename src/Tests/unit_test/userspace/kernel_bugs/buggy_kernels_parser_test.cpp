@@ -1,7 +1,6 @@
 #include <gtest/gtest.h>
 
 #include "kernel_bugs/buggy_kernels_parser.hpp"
-#include "kernel_bugs/buggy_kernels_schema.inc"
 #include "globals/global_strings.hpp"
 #include "raii_temp_files.hpp"
 
@@ -10,20 +9,11 @@
 namespace owlsm::kernel_bugs
 {
 
-class BuggyKernelsParserTest : public ::testing::Test
-{
-protected:
-    void SetUp() override
-    {
-        m_schema_str = std::string(reinterpret_cast<const char*>(g_buggy_kernels_schema_json), g_buggy_kernels_schema_json_len);
-    }
-
-    std::string m_schema_str;
-};
+class BuggyKernelsParserTest : public ::testing::Test {};
 
 TEST_F(BuggyKernelsParserTest, ParsesRealBuggyKernelsDatabase)
 {
-    const auto db = BuggyKernelsParser::parse(owlsm::globals::BUGGY_KERNELS_PATH, m_schema_str);
+    const auto db = BuggyKernelsParser::parse(owlsm::globals::BUGGY_KERNELS_PATH);
 
     EXPECT_EQ(db.schema_version, 1);
     EXPECT_FALSE(db.generated_at.empty());
@@ -60,7 +50,7 @@ TEST_F(BuggyKernelsParserTest, MissingFileThrows)
     owlsm::RaiiTempFile temp_file;
     std::filesystem::remove(temp_file.getPath());
 
-    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath(), m_schema_str), std::runtime_error);
+    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath()), std::runtime_error);
 }
 
 TEST_F(BuggyKernelsParserTest, MalformedJsonThrows)
@@ -68,7 +58,7 @@ TEST_F(BuggyKernelsParserTest, MalformedJsonThrows)
     owlsm::RaiiTempFile temp_file;
     temp_file << R"({"schema_version": 1,)";
 
-    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath(), m_schema_str), nlohmann::json::parse_error);
+    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath()), nlohmann::json::parse_error);
 }
 
 TEST_F(BuggyKernelsParserTest, SchemaViolationMissingRequiredFieldThrows)
@@ -80,7 +70,7 @@ TEST_F(BuggyKernelsParserTest, SchemaViolationMissingRequiredFieldThrows)
         "bugs": {}
     })";
 
-    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath(), m_schema_str), std::runtime_error);
+    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath()), std::runtime_error);
 }
 
 TEST_F(BuggyKernelsParserTest, SchemaViolationWrongTypeThrows)
@@ -93,7 +83,7 @@ TEST_F(BuggyKernelsParserTest, SchemaViolationWrongTypeThrows)
         "distros": {}
     })";
 
-    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath(), m_schema_str), std::runtime_error);
+    EXPECT_THROW(BuggyKernelsParser::parse(temp_file.getPath()), std::runtime_error);
 }
 
 }

@@ -15,7 +15,7 @@ class BuggyKernelsParser
 public:
     BuggyKernelsParser() = delete;
 
-    static BuggyKernels parse(const std::string& path, const std::string& schema_str);
+    static BuggyKernels parse(const std::string& path);
 
 private:
     static std::string readFile(const std::string& path);

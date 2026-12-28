@@ -93,6 +93,8 @@ FEATURES_TEST_SKEL := ../Kernel/features_test.skel.h
 SHARED_HDR     := ../Shared/events_structs.h
 SCHEMA_INC     := configuration/schema.inc
 BUGGY_KERNELS_SCHEMA_INC := kernel_bugs/buggy_kernels_schema.inc
+RUNTIME_CHECKS_BIN_SRC := kernel_bugs/runtime_checks/runtime_checks_bin.c
+RUNTIME_CHECKS_BIN := resources/runtime_checks
 
 # ---- Output --------------------------------------------------
 BINARY         := owlsm
@@ -100,13 +102,18 @@ BINARY         := owlsm
 # ---- Build Rules ---------------------------------------------
 .PHONY: all clean k8s
 
-all: $(BINARY)
+all: $(BINARY) $(RUNTIME_CHECKS_BIN)
 
 $(SCHEMA_INC): configuration/schema.json
 	cd configuration && cp -a schema.json g_schema.json && xxd -i g_schema.json > schema.inc && rm -f g_schema.json
 
 $(BUGGY_KERNELS_SCHEMA_INC): kernel_bugs/buggy_kernels_schema.json
 	cd kernel_bugs && cp -a buggy_kernels_schema.json g_buggy_kernels_schema.json && xxd -i g_buggy_kernels_schema.json > buggy_kernels_schema.inc && rm -f g_buggy_kernels_schema.json
+
+# Unoptimized, unstripped standalone binary used by KbugSeccompUretprobeCheck .
+$(RUNTIME_CHECKS_BIN): $(RUNTIME_CHECKS_BIN_SRC)
+	@mkdir -p $(dir $@)
+	$(CC) -O0 -Wall -Wextra -o $@ $<
 
 # Ensure generated headers exist before compiling any C++ TU.
 $(OBJS): | $(BPF_SKEL) $(FEATURES_TEST_SKEL) $(SHARED_HDR) $(SCHEMA_INC) $(BUGGY_KERNELS_SCHEMA_INC)
@@ -129,6 +136,7 @@ clean:
 	$(RM) $(BINARY)
 	$(RM) $(SCHEMA_INC)
 	$(RM) $(BUGGY_KERNELS_SCHEMA_INC)
+	$(RM) $(RUNTIME_CHECKS_BIN)
 	$(RM) -r .obj .obj-k8s
 	$(MAKE) -C $(K8S_CLIENT_GO_DIR) clean
 

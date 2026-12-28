@@ -7,6 +7,7 @@
 #include "probes_objects/uprobe_probe.hpp"
 #include "probes_objects/create_probe_objects.hpp"
 #include "globals/global_objects.hpp"
+#include "shell_detection/shell_commands_monitoring_gate.hpp"
 
 namespace owlsm
 {
@@ -90,7 +91,7 @@ namespace owlsm
 
     void CreateProbeObjects::addShellCommandsMonitoringProbes(std::vector<std::shared_ptr<AbstractProbe>>& probes)
     {
-        if (!owlsm::globals::g_config.features.shell_commands_monitoring.enabled)
+        if (!owlsm::ShellCommandsMonitoringGate::isActive())
         {
             return;
         }

@@ -1,4 +1,5 @@
 #include "kernel_bugs/buggy_kernels_parser.hpp"
+#include "kernel_bugs/buggy_kernels_schema.inc"
 
 #include <valijson/schema.hpp>
 #include <valijson/schema_parser.hpp>
@@ -12,10 +13,11 @@
 
 namespace owlsm::kernel_bugs
 {
-    BuggyKernels BuggyKernelsParser::parse(const std::string& path, const std::string& schema_str)
+    BuggyKernels BuggyKernelsParser::parse(const std::string& path)
     {
         const auto instance = nlohmann::json::parse(readFile(path));
-        const auto schema_json = nlohmann::json::parse(schema_str);
+        const auto schema_json = nlohmann::json::parse(std::string(
+            reinterpret_cast<const char*>(g_buggy_kernels_schema_json), g_buggy_kernels_schema_json_len));
         validateJsonAgainstSchema(instance, schema_json);
         return parseJsonToBuggyKernels(instance);
     }

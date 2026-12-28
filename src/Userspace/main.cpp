@@ -12,7 +12,11 @@
 #include "rules_managment/rules_organizer.hpp"
 #include "configuration/schema.inc"
 #include "shell_detection/shells_finder.hpp"
+#include "shell_detection/shell_commands_monitoring_gate.hpp"
 #include "globals/global_numbers.hpp"
+#include "kernel_bugs/kernel_bugs_manager.hpp"
+
+#include <magic_enum/magic_enum.hpp>
 
 #include <unistd.h>
 #include <filesystem>
@@ -95,10 +99,16 @@ void setup(int argc, char* argv[])
     auto organized_rules = owlsm::RulesOrganizer::organize_rules(owlsm::globals::g_config.rules_config.rules);
 
     owlsm::SystemSetup::start();
-    setupShellDetection();
     libbpf_set_print(nullptr);
     const auto detected_features = owlsm::CheckBpfFeatureAvailability().getFeatures();
     libbpf_set_print(libbpfLogCallback);
+
+    if (owlsm::globals::g_config.features.kernel_bugs_detection.enabled)
+    {
+        owlsm::kernel_bugs::KernelBugsManager::initialize(detected_features);
+    }
+    setupShellDetection();
+
     owlsm::globals::g_probe_manager = owlsm::CreateProbeObjects::createProbeManager(detected_features);
     owlsm::globals::g_probe_manager.bpfOpen(organized_rules);
 
@@ -119,7 +129,15 @@ void setup(int argc, char* argv[])
 
 void setupShellDetection()
 {
-    if (!owlsm::globals::g_config.features.shell_commands_monitoring.enabled)
+    const bool shell_commands_monitoring_active = owlsm::ShellCommandsMonitoringGate::isActive();
+    if (owlsm::globals::g_config.features.shell_commands_monitoring.enabled && !shell_commands_monitoring_active)
+    {
+        LOG_WARN("Shell commands monitoring is enabled in config but will be skipped due to kernel bug "
+            "'KBUG-seccomp-uretprobe' status: "
+            << magic_enum::enum_name(owlsm::globals::g_kernel_bugs.kbug_seccomp_uretprobe.status));
+    }
+
+    if (!shell_commands_monitoring_active)
     {
         return;
     }

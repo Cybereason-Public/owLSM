@@ -10,6 +10,7 @@ src/Userspace/kubernetes/client_go/libowlsm_k8s.h
 *.skel.h
 *.d
 src/Userspace/owlsm
+src/Userspace/resources/runtime_checks
 src/Tests/unit_test/unit_tests
 
 # Python
@@ -24,6 +25,7 @@ venv/
 .idea/
 compile_commands.json
 *.idx
+scripts/generate_compile_commands.sh
 
 # OS
 .DS_Store

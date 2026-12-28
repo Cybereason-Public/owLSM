@@ -14,6 +14,7 @@ namespace owlsm::globals
     constexpr const char* KUBE_SYSTEM_NAMESPACE = "kube-system";
     constexpr const char* BUGGY_KERNELS_FILE_NAME = "buggy_kernels.json";
     constexpr const char* RUNTIME_CHECKS_BIN_NAME = "runtime_checks";
+    constexpr const char* KBUG_SECCOMP_URETPROBE_ID = "KBUG-seccomp-uretprobe";
     constexpr const char* PROC_VERSION_PATH = "/proc/version";
     constexpr const char* PROC_VERSION_SIGNATURE_PATH = "/proc/version_signature";
 

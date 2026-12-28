@@ -15,6 +15,7 @@ Shared/
 ├── constants.json           # Source of truth for constants. both Userspace, EBPF, and RulesGenerator rely on this.
 ├── generate_constants.py    # Script to generate constants.h from constants.json
 ├── bpf_header_includes.h    # Common BPF header includes.
+├── bug_status.h             # BugStatus enum (shared between kernel/userspace)
 ├── events_structs.h         # Event data structures (shared between kernel/userspace)
 ├── rules_structs.h          # Rule data structures
 ├── rodata_maps_related_structs.h  # Read-only data map structures
