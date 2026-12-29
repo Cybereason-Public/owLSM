@@ -89,7 +89,7 @@ jobs:
       - name: Push & open PR
         if: steps.diff.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.KERNEL_BUGS_REPO_TOKEN }}
           NEW_IDS: ${{ steps.newbugs.outputs.new_ids }}
         run: |
           SCHEMA_CHANGED="false"
