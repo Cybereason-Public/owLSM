@@ -21,11 +21,11 @@ def get_distro_type() -> DistroType:
     logger.log_info(f"Detected distro: ID={distro_id}, ID_LIKE={id_like}")
 
     debian_ids = {"debian", "ubuntu", "linuxmint", "pop", "elementary", "kali", "parrot"}
-    rpm_ids = {"fedora", "rhel", "centos", "ol", "oraclelinux", "oracle", "rocky", "alma", "scientific", "opensuse", "sles", "suse"}
+    rpm_ids = {"fedora", "rhel", "centos", "ol", "oraclelinux", "oracle", "rocky", "alma", "scientific", "opensuse", "opensuse-leap", "sles", "suse"}
 
     if distro_id in debian_ids or "debian" in id_like:
         return DistroType.DEB
-    if distro_id in rpm_ids or "fedora" in id_like or "rhel" in id_like:
+    if distro_id in rpm_ids or "fedora" in id_like or "rhel" in id_like or "suse" in id_like:
         return DistroType.RPM
 
     return DistroType.OTHER

@@ -225,6 +225,18 @@ if [ -e /etc/os-release ] && grep -qE '^ID="?amzn"?' /etc/os-release; then
     dnf install -y libicu openssl-libs krb5-libs zlib lttng-ust
 fi
 
+# installdependencies.sh's SUSE branch hardcodes package names from an old SLES
+# release (libopenssl1_1, libicu60_2) with no version fallback, so on a newer
+# zypper-based distro -- e.g. openSUSE Leap 16.1, which ships libopenssl3,
+# libicu77 and libz1 instead -- that `zypper install` fails outright and the
+# whole script exits 1, silently skipped here by the `|| log_warn` below.
+# Pre-install the current-named packages directly so config.sh finds a working
+# .NET runtime.
+if command -v zypper &> /dev/null; then
+    log_info "Pre-installing .NET runtime dependencies for openSUSE/SUSE..."
+    zypper -n install libicu77 libopenssl3 krb5 libz1 liblttng-ust1 libatomic1
+fi
+
 log_info "Installing runner dependencies..."
 "$RUNNER_DIR/bin/installdependencies.sh" || log_warn "installdependencies.sh exited with errors (non-fatal, continuing)"
 

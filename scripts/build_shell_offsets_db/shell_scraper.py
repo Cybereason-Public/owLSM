@@ -37,10 +37,10 @@ class PackageInfo:
 class ShellScraper(ABC):
     """Base class implementing the Template Method for scraping shell debug packages."""
 
-    def __init__(self, db_path: str):
+    def __init__(self, db_path: str, fresh: bool = True):
         self._db_path = db_path
         self._conn = sqlite3.connect(db_path)
-        self._init_db()
+        self._init_db(fresh=fresh)
 
     # ── Abstract methods (subclass must implement) ──
 
@@ -98,7 +98,7 @@ class ShellScraper(ABC):
                         skipped += 1
                         continue
 
-                    offsets = self._read_offsets(debug_elf_path, self.target_functions())
+                    offsets = self._resolve_offsets(debug_elf_path, pkg, tmp_dir)
                     if offsets is None:
                         logger.warning("Could not read all offsets from %s, skipping", pkg.filename)
                         errors += 1
@@ -125,9 +125,30 @@ class ShellScraper(ABC):
     def close(self):
         self._conn.close()
 
+    # ── Offset resolution hook (subclass may override) ──
+
+    def _resolve_offsets(self, debug_elf_path: str, pkg: PackageInfo, tmp_dir: str) -> dict[str, int] | None:
+        """Default: read offsets directly from the debug ELF's .symtab.
+
+        Only works for functions the shell defines itself. A function the
+        shell only calls through a dynamically-linked library (e.g.
+        openSUSE's bash calling into libreadline) has no defined .symtab
+        entry to find -- it is an imported PLT stub instead, computed by
+        BashScraper._resolve_offsets via _read_plt_offsets.
+        """
+        return self._read_offsets(debug_elf_path, self.target_functions())
+
     # ── DB setup ──
 
-    def _init_db(self):
+    def _init_db(self, fresh: bool):
+        """Create the offsets/metadata tables.
+
+        fresh=True drops and recreates them (a full rebuild from every
+        registered scraper's live pools). fresh=False only creates them if
+        missing, leaving existing rows alone -- main.py passes this for
+        every scraper after the first in one run, so each later scraper
+        doesn't wipe out what an earlier one in the same run just wrote.
+        """
         cur = self._conn.cursor()
 
         offsets_exists = cur.execute(
@@ -138,17 +159,18 @@ class ShellScraper(ABC):
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='metadata'"
         ).fetchone() is not None
 
-        if offsets_exists:
-            logger.info("Table 'offsets' already exists — dropping and recreating")
-            cur.execute("DROP TABLE offsets")
+        if fresh:
+            if offsets_exists:
+                logger.info("Table 'offsets' already exists — dropping and recreating")
+                cur.execute("DROP TABLE offsets")
 
-        if metadata_exists:
-            logger.info("Table 'metadata' already exists — dropping and recreating")
-            cur.execute("DROP TABLE metadata")
+            if metadata_exists:
+                logger.info("Table 'metadata' already exists — dropping and recreating")
+                cur.execute("DROP TABLE metadata")
 
         cur.execute(
             """
-            CREATE TABLE offsets (
+            CREATE TABLE IF NOT EXISTS offsets (
                 build_id    TEXT NOT NULL,
                 func_name   TEXT NOT NULL,
                 offset      INTEGER NOT NULL,
@@ -158,7 +180,7 @@ class ShellScraper(ABC):
         )
         cur.execute(
             """
-            CREATE TABLE metadata (
+            CREATE TABLE IF NOT EXISTS metadata (
                 build_id    TEXT NOT NULL PRIMARY KEY,
                 shell       TEXT,
                 arch        TEXT,
@@ -209,11 +231,14 @@ class ShellScraper(ABC):
         packages = []
 
         for link in soup.find_all("a", href=True):
-            href = link["href"]
+            # openSUSE's directory listing links files as "./name.rpm" (some
+            # Apache/debian mirrors use the bare name); normalize so matching
+            # and the built download URL don't carry a redundant "./".
+            href = link["href"].removeprefix("./")
             if not self._matches_package(href, source):
                 continue
 
-            version, arch = self._parse_filename(href, source.package_format)
+            version, arch = self._parse_filename(href, source)
             if version is None:
                 continue
 
@@ -247,18 +272,26 @@ class ShellScraper(ABC):
         return fnmatch(name_without_ext, source.filename_pattern)
 
     @staticmethod
-    def _parse_filename(filename: str, package_format: str) -> tuple[str | None, str | None]:
+    def _parse_filename(filename: str, source: "PoolSource") -> tuple[str | None, str | None]:
         """Extract version and architecture from a package filename.
 
         Debian: dash-dbgsym_0.5.12-6ubuntu5_amd64.ddeb
         RPM:    dash-debuginfo-0.5.12-1.fc39.x86_64.rpm
+
+        RPM names have no separator between the package name and the
+        version (both may contain dashes), so the literal prefix from
+        filename_pattern (e.g. "bash-debuginfo-") is stripped first to
+        isolate "<version>.<arch>.rpm" unambiguously.
         """
-        if package_format == "deb":
+        if source.package_format == "deb":
             match = re.match(r".+_(.+)_(.+)\.d?deb$", filename)
             if match:
                 return match.group(1), match.group(2)
-        elif package_format == "rpm":
-            match = re.match(r".+-(.+)\.(\w+)\.rpm$", filename)
+        elif source.package_format == "rpm":
+            prefix = source.filename_pattern.split("*")[0]
+            if not filename.startswith(prefix):
+                return None, None
+            match = re.match(r"(.+)\.(\w+)\.rpm$", filename[len(prefix):])
             if match:
                 return match.group(1), match.group(2)
         return None, None
@@ -338,7 +371,15 @@ class ShellScraper(ABC):
 
     def _extract_rpm(self, rpm_path: str, dest_dir: str) -> str | None:
         """Extract .debug ELF from an .rpm package."""
-        extract_dir = os.path.join(dest_dir, "rpm_extract")
+        extract_dir = self._extract_rpm_to_dir(rpm_path, dest_dir)
+        if extract_dir is None:
+            return None
+        return self._find_debug_elf(extract_dir)
+
+    @staticmethod
+    def _extract_rpm_to_dir(rpm_path: str, dest_dir: str) -> str | None:
+        """Unpack an .rpm's contents into dest_dir, return the extract dir."""
+        extract_dir = os.path.join(dest_dir, f"rpm_extract_{os.path.basename(rpm_path)}")
         os.makedirs(extract_dir, exist_ok=True)
 
         result = subprocess.run(
@@ -349,7 +390,7 @@ class ShellScraper(ABC):
             logger.warning("rpm2cpio/cpio failed for %s", rpm_path)
             return None
 
-        return self._find_debug_elf(extract_dir)
+        return extract_dir
 
     @staticmethod
     def _find_debug_elf(root_dir: str) -> str | None:
@@ -358,6 +399,14 @@ class ShellScraper(ABC):
             for name in filenames:
                 if name.endswith(".debug"):
                     return os.path.join(dirpath, name)
+        return None
+
+    @staticmethod
+    def _find_file_by_name(root_dir: str, name_to_find: str) -> str | None:
+        """Walk extracted directory tree to find a file by its exact basename."""
+        for dirpath, _, filenames in os.walk(root_dir):
+            if name_to_find in filenames:
+                return os.path.join(dirpath, name_to_find)
         return None
 
     # ── ELF reading ──
@@ -426,6 +475,63 @@ class ShellScraper(ABC):
         missing = set(function_names) - set(offsets.keys())
         if missing:
             logger.warning("Missing functions in %s: %s", elf_path, missing)
+            return None
+
+        return offsets
+
+    # PLT0 stub size by ELF machine type; each PLT entry after it is 16 bytes
+    # on every architecture this scraper targets.
+    _PLT0_SIZE = {"EM_X86_64": 16, "EM_AARCH64": 32}
+    _PLT_ENTRY_SIZE = 16
+
+    @classmethod
+    def _read_plt_offsets(cls, elf_path: str, function_names: list[str]) -> dict[str, int] | None:
+        """Compute PLT stub addresses for dynamically-imported functions.
+
+        A function only reachable through a shared library (not defined in
+        this binary) has no .symtab entry with a real address -- calls to it
+        go through a PLT stub instead. That stub's address is derived from
+        its position in .rela.plt (matched by .dynsym index), not read
+        directly: PLT_addr = .plt's address + PLT0's size (arch-dependent)
+        + relocation_index * 16. Needs the real (non-debug, unstripped-of-
+        dynamic-sections) binary -- a split debuginfo package's .dynsym/
+        .rela.plt/.plt are NOBITS (no content), since that information
+        already lives in the installed binary and isn't duplicated.
+
+        Returns a dict {func_name: offset} if ALL requested functions are
+        found, or None if any are missing.
+        """
+        with open(elf_path, "rb") as f:
+            elf = ELFFile(f)
+            machine = elf["e_machine"]
+            if machine not in cls._PLT0_SIZE:
+                logger.warning("No known PLT0 size for machine type %s in %s", machine, elf_path)
+                return None
+
+            dynsym = elf.get_section_by_name(".dynsym")
+            rela_plt = elf.get_section_by_name(".rela.plt")
+            plt = elf.get_section_by_name(".plt")
+            if dynsym is None or rela_plt is None or plt is None:
+                logger.warning("Missing .dynsym/.rela.plt/.plt in %s", elf_path)
+                return None
+
+            dynsym_index = {sym.name: i for i, sym in enumerate(dynsym.iter_symbols())}
+
+            offsets = {}
+            for target in function_names:
+                target_idx = dynsym_index.get(target)
+                if target_idx is None:
+                    continue
+                for reloc_pos, reloc in enumerate(rela_plt.iter_relocations()):
+                    if reloc["r_info_sym"] == target_idx:
+                        offsets[target] = (
+                            plt["sh_addr"] + cls._PLT0_SIZE[machine] + reloc_pos * cls._PLT_ENTRY_SIZE
+                        )
+                        break
+
+        missing = set(function_names) - set(offsets.keys())
+        if missing:
+            logger.warning("Missing PLT relocations in %s: %s", elf_path, missing)
             return None
 
         return offsets
