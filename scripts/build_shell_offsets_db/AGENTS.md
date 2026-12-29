@@ -6,11 +6,17 @@ A Python scraper that builds an offline SQLite database of function offsets for
 stripped shell binaries. owLSM uses this DB at runtime to attach eBPF uprobes
 by build ID, without requiring symbols on the target machine.
 
-Currently only **dash** is supported, scraping debug packages from:
-- **Debian** (`deb.debian.org/debian-debug`)
-- **Ubuntu** (`ddebs.ubuntu.com`) — also covers Linux Mint
+Supported shells:
+- **dash**, scraping debug packages from:
+  - **Debian** (`deb.debian.org/debian-debug`)
+  - **Ubuntu** (`ddebs.ubuntu.com`) — also covers Linux Mint
 
-Only non-end-of-life versions of dash are available in these pools.
+    Only non-end-of-life versions of dash are available in these pools.
+- **bash**, scraping debug packages from:
+  - **openSUSE** (`download.opensuse.org/debug`) — opensuse bash's `readline`
+    is imported from `libreadline.so`, so it needs special care in
+    `bash_scraper.py`. Only non-end-of-life Leap versions of bash are
+    scraped.
 
 ## Project Structure
 
@@ -20,6 +26,7 @@ build_shell_offsets_db/
 ├── main.py             # CLI entry point
 ├── shell_scraper.py    # Base class (Template Method pattern)
 ├── dash_scraper.py     # Dash subclass (config only, no logic)
+├── bash_scraper.py     # Bash subclass (config only, no logic)
 └── requirements.txt    # Python dependencies (requests, beautifulsoup4, pyelftools)
 ```
 
@@ -68,7 +75,7 @@ python main.py --db /path/to/owlsm.db [--dry-run] [--verbose]
 | `--dry-run` | Crawl and list packages without downloading      |
 | `--verbose` | Enable debug-level logging                       |
 
-The scraper always runs all registered shell scrapers (currently only dash).
+The scraper always runs all registered shell scrapers (currently dash, bash).
 
 ---
 

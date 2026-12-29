@@ -3,10 +3,12 @@ import logging
 import os
 import sys
 
+from bash_scraper import BashScraper
 from dash_scraper import DashScraper
 
 ALL_SCRAPERS = [
     DashScraper,
+    BashScraper,
 ]
 
 
@@ -41,8 +43,11 @@ def main():
         datefmt="%H:%M:%S",
     )
 
-    for scraper_class in ALL_SCRAPERS:
-        scraper = scraper_class(db_path=args.db)
+    for i, scraper_class in enumerate(ALL_SCRAPERS):
+        # Only the first scraper rebuilds the tables from scratch; later
+        # ones must not wipe out what an earlier one in this same run just
+        # wrote (see ShellScraper._init_db).
+        scraper = scraper_class(db_path=args.db, fresh=(i == 0))
         try:
             logging.info("Running %s scraper", scraper.shell_name())
             scraper.run(dry_run=args.dry_run)
