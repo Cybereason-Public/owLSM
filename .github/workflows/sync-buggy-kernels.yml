@@ -32,6 +32,7 @@ jobs:
 
       - name: Copy data files from kernel-bugs-scraping-automation
         run: |
+          mkdir -p src/Userspace/resources src/Userspace/kernel_bugs
           cp kernel-bugs-scraping-automation/data/buggy_kernels.json src/Userspace/resources/buggy_kernels.json
           cp kernel-bugs-scraping-automation/schemas/buggy_kernels_schema.json src/Userspace/kernel_bugs/buggy_kernels_schema.json
 
