@@ -1,0 +1,133 @@
+name: Sync Buggy Kernels Data
+
+on:
+  repository_dispatch:
+    types: [update-buggy-kernels]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  PR_BRANCH: automation/update-buggy-kernels
+  SOURCE_REPO: ArielSilver99/kernel-bugs-scraping-automation
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout owLSM
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Checkout kernel-bugs-scraping-automation
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: main
+          token: ${{ secrets.KERNEL_BUGS_REPO_TOKEN }}
+          path: kernel-bugs-scraping-automation
+
+      - name: Copy data files from kernel-bugs-scraping-automation
+        run: |
+          cp kernel-bugs-scraping-automation/data/buggy_kernels.json src/Userspace/resources/buggy_kernels.json
+          cp kernel-bugs-scraping-automation/schemas/buggy_kernels_schema.json src/Userspace/kernel_bugs/buggy_kernels_schema.json
+
+      - name: Exit early if nothing changed
+        id: diff
+        run: |
+          if [ -z "$(git status --porcelain -- src/Userspace/resources/buggy_kernels.json src/Userspace/kernel_bugs/buggy_kernels_schema.json)" ]; then
+            echo "No changes in buggy_kernels.json or buggy_kernels_schema.json."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate buggy_kernels.json against the just-copied schema
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 - <<'PYEOF'
+          import json
+          import jsonschema
+
+          with open("src/Userspace/resources/buggy_kernels.json") as f:
+              data = json.load(f)
+          with open("src/Userspace/kernel_bugs/buggy_kernels_schema.json") as f:
+              schema = json.load(f)
+
+          jsonschema.validate(instance=data, schema=schema)
+          print("buggy_kernels.json is valid against the schema copied from kernel-bugs-scraping-automation.")
+          PYEOF
+
+      - name: Find new bug IDs not yet in struct KernelBugs
+        if: steps.diff.outputs.changed == 'true'
+        id: newbugs
+        run: |
+          git show HEAD:src/Userspace/resources/buggy_kernels.json > /tmp/old_buggy_kernels.json 2>/dev/null || echo '{"bugs": {}}' > /tmp/old_buggy_kernels.json
+          python3 - <<'PYEOF'
+          import json
+
+          with open("/tmp/old_buggy_kernels.json") as f:
+              old_ids = set(json.load(f).get("bugs", {}).keys())
+          with open("src/Userspace/resources/buggy_kernels.json") as f:
+              new_ids = set(json.load(f).get("bugs", {}).keys())
+
+          with open("/tmp/new_bug_ids.txt", "w") as f:
+              f.write("\n".join(sorted(new_ids - old_ids)))
+          PYEOF
+          {
+            echo "new_ids<<NEWIDS_EOF"
+            cat /tmp/new_bug_ids.txt
+            echo "NEWIDS_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Push & open PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_IDS: ${{ steps.newbugs.outputs.new_ids }}
+        run: |
+          SCHEMA_CHANGED="false"
+          if ! git diff --quiet -- src/Userspace/kernel_bugs/buggy_kernels_schema.json; then
+            SCHEMA_CHANGED="true"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${PR_BRANCH}"
+          git add src/Userspace/resources/buggy_kernels.json src/Userspace/kernel_bugs/buggy_kernels_schema.json
+          git commit -m "chore(kernel-bugs): sync buggy_kernels.json / schema from kernel-bugs-scraping-automation"
+          git push --force-with-lease origin "${PR_BRANCH}"
+
+          BODY="Automated sync of \`buggy_kernels.json\` from [kernel-bugs-scraping-automation](https://github.com/${SOURCE_REPO})."
+
+          if [ "${SCHEMA_CHANGED}" = "true" ]; then
+            BODY="${BODY}
+
+          ⚠️ **\`buggy_kernels_schema.json\` changed shape** — check whether \`BuggyKernelsParser\` / \`kernel_bugs_types.hpp\` still match before merging."
+          fi
+
+          if [ -n "${NEW_IDS}" ]; then
+            BODY="${BODY}
+
+          ⚠️ **New bug ID(s) in the database, not yet in \`struct KernelBugs\`:**
+          \`\`\`
+          ${NEW_IDS}
+          \`\`\`
+          Add them to \`kernel_bugs_types.hpp\`'s \`KernelBugs\` struct / \`DESCRIPTORS\` table, plus logging and a mitigation/runtime check if needed, before merging."
+          fi
+
+          EXISTING_PR=$(gh pr list --head "${PR_BRANCH}" --state open --json number --jq '.[0].number // empty')
+          if [ -z "${EXISTING_PR}" ]; then
+            gh pr create \
+              --base main \
+              --head "${PR_BRANCH}" \
+              --title "chore(kernel-bugs): sync buggy kernels data" \
+              --body "${BODY}"
+          else
+            gh pr edit "${EXISTING_PR}" --body "${BODY}"
+            echo "Updated existing PR #${EXISTING_PR}."
+          fi
