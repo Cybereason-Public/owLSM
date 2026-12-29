@@ -82,6 +82,7 @@ jobs:
           {
             echo "new_ids<<NEWIDS_EOF"
             cat /tmp/new_bug_ids.txt
+            echo
             echo "NEWIDS_EOF"
           } >> "$GITHUB_OUTPUT"
 
