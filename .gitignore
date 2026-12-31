@@ -26,6 +26,7 @@ venv/
 compile_commands.json
 *.idx
 scripts/generate_compile_commands.sh
+.cursor/scheduled_tasks.lock
 
 # OS
 .DS_Store

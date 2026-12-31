@@ -20,6 +20,6 @@ namespace owlsm::globals
 
     extern const std::string CURRENT_PROCESS_DIR;
     extern const std::string DB_PATH;
-    extern const std::string BUGGY_KERNELS_PATH;
+    extern const std::string BUGGY_KERNELS_JSON_PATH;
     extern const std::string RUNTIME_CHECKS_BIN_PATH;
 }

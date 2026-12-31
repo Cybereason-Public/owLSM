@@ -2,6 +2,7 @@
 #include "logger.hpp"
 
 #include <cerrno>
+#include <chrono>
 #include <cstring>
 #include <fcntl.h>
 #include <poll.h>
@@ -47,8 +48,7 @@ ProcessResult ProcessRunner::wait(int timeout_ms)
         return result;
     }
 
-    struct pollfd pfd = { m_pidfd, POLLIN, 0 };
-    const bool exited_in_time = (m_pidfd < 0) || (poll(&pfd, 1, timeout_ms) > 0);
+    const bool exited_in_time = waitForExit(timeout_ms);
 
     if (!exited_in_time)
     {
@@ -58,6 +58,46 @@ ProcessResult ProcessRunner::wait(int timeout_ms)
 
     reap(result);
     return result;
+}
+
+bool ProcessRunner::waitForExit(int timeout_ms) const
+{
+    if (m_pidfd >= 0)
+    {
+        struct pollfd pfd = { m_pidfd, POLLIN, 0 };
+        return poll(&pfd, 1, timeout_ms) > 0;
+    }
+
+    return waitForExitByPolling(timeout_ms);
+}
+
+// Fallback used when pidfd_open failed at spawn time: there is no fd to
+// poll() on, so the timeout is enforced by periodically peeking at the
+// child with waitid()'s WNOHANG (non-blocking) combined with WNOWAIT (does
+// not reap it), leaving the final collect/reap to reap(). Unlike waitid(),
+// waitpid()/wait4() rejects WNOWAIT with EINVAL, so waitid() is required here.
+bool ProcessRunner::waitForExitByPolling(int timeout_ms) const
+{
+    constexpr int POLL_INTERVAL_MS = 10;
+    const bool has_deadline = (timeout_ms >= 0);
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout_ms);
+
+    while (true)
+    {
+        siginfo_t info;
+        info.si_pid = 0;
+        if (waitid(P_PID, m_pid, &info, WEXITED | WNOHANG | WNOWAIT) == 0 && info.si_pid == m_pid)
+        {
+            return true;
+        }
+
+        if (has_deadline && std::chrono::steady_clock::now() >= deadline)
+        {
+            return false;
+        }
+
+        usleep(POLL_INTERVAL_MS * 1000);
+    }
 }
 
 void ProcessRunner::spawn(const std::string& path, const std::vector<std::string>& args)

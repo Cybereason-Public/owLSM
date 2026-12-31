@@ -13,7 +13,7 @@ class BuggyKernelsParserTest : public ::testing::Test {};
 
 TEST_F(BuggyKernelsParserTest, ParsesRealBuggyKernelsDatabase)
 {
-    const auto db = BuggyKernelsParser::parse(owlsm::globals::BUGGY_KERNELS_PATH);
+    const auto db = BuggyKernelsParser::parse(owlsm::globals::BUGGY_KERNELS_JSON_PATH);
 
     EXPECT_EQ(db.schema_version, 1);
     EXPECT_FALSE(db.generated_at.empty());

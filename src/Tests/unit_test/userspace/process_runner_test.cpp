@@ -7,6 +7,7 @@
 #include <chrono>
 #include <csignal>
 #include <cstring>
+#include <limits>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
@@ -22,6 +23,17 @@ protected:
     static bool processAlive(pid_t pid)
     {
         return ::kill(pid, 0) == 0;
+    }
+
+    // Simulates a pidfd_open() failure at spawn time, forcing wait() onto its
+    // WNOHANG/WNOWAIT polling fallback instead of poll()-on-pidfd.
+    static void forceNoPidfd(ProcessRunner& runner)
+    {
+        if (runner.m_pidfd >= 0)
+        {
+            ::close(runner.m_pidfd);
+        }
+        runner.m_pidfd = -1;
     }
 };
 
@@ -166,6 +178,111 @@ TEST_F(ProcessRunnerTest, SecondWaitCallAfterReapReturnsDefaults)
     EXPECT_EQ(second_result.exit_code, -1);
     EXPECT_EQ(second_result.term_signal, 0);
     EXPECT_FALSE(second_result.timed_out);
+}
+
+// --- Fallback path: pidfd_open() failed at spawn time (m_pidfd < 0) ---
+//
+// wait() must still honor the requested timeout by falling back to
+// WNOHANG/WNOWAIT polling instead of a plain blocking waitpid(). Regression
+// coverage for a bug where a failed pidfd_open() made wait() ignore the
+// timeout entirely and block indefinitely on the child.
+
+TEST_F(ProcessRunnerTest, FallbackWithoutPidfdTimesOutAndKillsWithinBound)
+{
+    ProcessRunner runner("/bin/sleep", { "5" });
+    forceNoPidfd(runner);
+
+    const auto start = std::chrono::steady_clock::now();
+    const ProcessResult result = runner.wait(150);
+    const auto elapsed = std::chrono::steady_clock::now() - start;
+
+    EXPECT_TRUE(result.timed_out);
+    EXPECT_FALSE(result.exited);
+    EXPECT_EQ(result.term_signal, SIGKILL);
+    EXPECT_LT(elapsed, std::chrono::seconds(2));
+}
+
+TEST_F(ProcessRunnerTest, FallbackWithoutPidfdReturnsPromptlyWhenChildExitsBeforeTimeout)
+{
+    ProcessRunner runner("/bin/sh", { "-c", "exit 7" });
+    forceNoPidfd(runner);
+
+    const auto start = std::chrono::steady_clock::now();
+    const ProcessResult result = runner.wait(2000);
+    const auto elapsed = std::chrono::steady_clock::now() - start;
+
+    EXPECT_FALSE(result.timed_out);
+    EXPECT_TRUE(result.exited);
+    EXPECT_EQ(result.exit_code, 7);
+    EXPECT_LT(elapsed, std::chrono::seconds(1));
+}
+
+TEST_F(ProcessRunnerTest, FallbackWithoutPidfdTimeoutZeroTimesOutImmediately)
+{
+    ProcessRunner runner("/bin/sleep", { "5" });
+    forceNoPidfd(runner);
+
+    const auto start = std::chrono::steady_clock::now();
+    const ProcessResult result = runner.wait(0);
+    const auto elapsed = std::chrono::steady_clock::now() - start;
+
+    EXPECT_TRUE(result.timed_out);
+    EXPECT_EQ(result.term_signal, SIGKILL);
+    EXPECT_LT(elapsed, std::chrono::milliseconds(500));
+}
+
+TEST_F(ProcessRunnerTest, FallbackWithoutPidfdOnAlreadyExitedChildReapsImmediately)
+{
+    ProcessRunner runner("/bin/sh", { "-c", "exit 0" });
+    usleep(100000);
+    forceNoPidfd(runner);
+
+    const ProcessResult result = runner.wait(2000);
+
+    EXPECT_FALSE(result.timed_out);
+    EXPECT_TRUE(result.exited);
+    EXPECT_EQ(result.exit_code, 0);
+}
+
+TEST_F(ProcessRunnerTest, FallbackWithoutPidfdNegativeTimeoutBlocksUntilExit)
+{
+    ProcessRunner runner("/bin/sh", { "-c", "sleep 0.05; exit 4" });
+    forceNoPidfd(runner);
+
+    const ProcessResult result = runner.wait(-1);
+
+    EXPECT_FALSE(result.timed_out);
+    EXPECT_TRUE(result.exited);
+    EXPECT_EQ(result.exit_code, 4);
+}
+
+TEST_F(ProcessRunnerTest, FallbackWithoutPidfdLargeTimeoutDoesNotOverflow)
+{
+    ProcessRunner runner("/bin/sh", { "-c", "exit 0" });
+    forceNoPidfd(runner);
+
+    const ProcessResult result = runner.wait(std::numeric_limits<int>::max());
+
+    EXPECT_FALSE(result.timed_out);
+    EXPECT_TRUE(result.exited);
+    EXPECT_EQ(result.exit_code, 0);
+}
+
+TEST_F(ProcessRunnerTest, DestructorKillsAndReapsLiveChildWithoutPidfd)
+{
+    pid_t child_pid = -1;
+    {
+        ProcessRunner runner("/bin/sleep", { "5" });
+        child_pid = pidOf(runner);
+        forceNoPidfd(runner);
+        ASSERT_TRUE(processAlive(child_pid));
+    }
+
+    for (int attempt = 0; attempt < 50 && processAlive(child_pid); ++attempt)
+    {
+        usleep(10000);
+    }
+    EXPECT_FALSE(processAlive(child_pid));
 }
 
 }

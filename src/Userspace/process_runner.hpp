@@ -19,9 +19,10 @@ struct ProcessResult
 
 // RAII wrapper around a single child process. Spawns in the constructor
 // (stdin/stdout/stderr redirected to /dev/null), waits for it via a pidfd +
-// poll() in wait(), and guarantees the child is killed and reaped on
-// destruction if it is still alive (e.g. wait() was never called, or
-// returned before the child exited). Linux-only.
+// poll() in wait() (falling back to WNOHANG/WNOWAIT polling if pidfd_open
+// failed at spawn time, so the timeout is still honored), and guarantees
+// the child is killed and reaped on destruction if it is still alive (e.g.
+// wait() was never called, or returned before the child exited). Linux-only.
 class ProcessRunner
 {
 public:
@@ -36,12 +37,15 @@ public:
     // Waits up to timeout_ms for the child to exit, then reaps it.
     // timeout_ms == 0 polls once without blocking: if the child has not
     // already exited, it is treated as timed out (and killed) immediately.
+    // timeout_ms < 0 blocks with no deadline, matching poll()'s semantics.
     // Safe to call at most once; a second call returns a default-constructed
     // ProcessResult with only spawned/spawn_errno set.
     ProcessResult wait(int timeout_ms);
 
 private:
     void spawn(const std::string& path, const std::vector<std::string>& args);
+    bool waitForExit(int timeout_ms) const;
+    bool waitForExitByPolling(int timeout_ms) const;
     void reap(ProcessResult& result);
 
     pid_t m_pid = -1;
