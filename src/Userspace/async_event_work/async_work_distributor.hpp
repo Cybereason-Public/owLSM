@@ -2,6 +2,7 @@
 
 #include "async_event_work/shell_async_worker.hpp"
 #include "globals/global_objects.hpp"
+#include "shell_detection/shell_commands_monitoring_gate.hpp"
 
 #include <memory>
 
@@ -13,7 +14,7 @@ class AsyncEventWorkDistributor
 public:
     AsyncEventWorkDistributor()
     {
-        if (owlsm::globals::g_config.features.shell_commands_monitoring.enabled)
+        if (owlsm::ShellCommandsMonitoringGate::isActive())
         {
             m_shell_async_worker.start();
         }
@@ -21,7 +22,7 @@ public:
 
     ~AsyncEventWorkDistributor()
     {
-        if (owlsm::globals::g_config.features.shell_commands_monitoring.enabled)
+        if (owlsm::ShellCommandsMonitoringGate::isActive())
         {
             m_shell_async_worker.stop();
         }
@@ -29,7 +30,7 @@ public:
 
     void distribute(std::shared_ptr<Event>& event)
     {
-        if (owlsm::globals::g_config.features.shell_commands_monitoring.enabled)
+        if (owlsm::ShellCommandsMonitoringGate::isActive())
         {
             m_shell_async_worker.distributeIfNeeded(event);
         }

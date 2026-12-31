@@ -27,6 +27,9 @@
                 "ptrace": "EXCLUDE_EVENT"
             }
         },
+        "kernel_bugs_detection": {
+            "enabled": true
+        },
         "legacy_exec": false
     },
     "userspace": {

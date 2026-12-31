@@ -70,7 +70,7 @@ MODES = {
     "unit_tests": {
         "binary": PROJECT_ROOT / "src" / "Tests" / "unit_test" / "unit_tests",
         "output": PROJECT_ROOT / "build" / "unit_tests",
-        "with_resources": False,
+        "with_resources": True,
         "with_flatbuffers": False,
     },
 }

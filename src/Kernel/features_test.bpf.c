@@ -17,6 +17,8 @@ struct {
     __type(value, struct event_t);
 } probe_current_event SEC(".maps");
 
+volatile int uretprobe_triggered = 0;
+
 SEC("lsm/path_chown")
 int BPF_PROG(probe_path_chown, struct path *path, kuid_t *uid, kgid_t *gid)
 {
@@ -53,3 +55,10 @@ int BPF_PROG(probe_x64_sys_execveat, const struct pt_regs *regs)
     return 0;
 }
 #endif
+
+SEC("uretprobe")
+int probe_uretprobe(struct pt_regs *ctx)
+{
+    uretprobe_triggered = 1;
+    return 0;
+}
