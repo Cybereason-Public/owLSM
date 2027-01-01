@@ -1,0 +1,40 @@
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Indentation & line width
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+
+# Braces & control flow (CONVENTIONS.md: Allman braces, space after control keywords)
+BreakBeforeBraces: Allman
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+SpaceBeforeParens: ControlStatements
+
+# Namespaces (CONVENTIONS.md: no indent, no trailing closing comments)
+NamespaceIndentation: None
+FixNamespaceComments: false
+
+# Classes & headers (CONVENTIONS.md: no blank lines between consecutive declarations)
+AccessModifierOffset: -4
+EmptyLineBeforeAccessModifier: LogicalBlock
+EmptyLineAfterAccessModifier: Never
+MaxEmptyLinesToKeep: 1
+
+# Pointers & references (CONVENTIONS.md: const std::string& config_path)
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+
+# Includes (CONVENTIONS.md: project quotes "..." first, system/3rd-party <...> second)
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^".*"$'
+    Priority: 1
+  - Regex: '^<.*>$'
+    Priority: 2

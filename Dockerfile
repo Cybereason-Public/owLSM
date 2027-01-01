@@ -26,7 +26,10 @@ RUN rm -rf /var/lib/apt/lists/* && \
         xxd \
         # Clang / LLVM 18
         clang-18 \
+        clang-format-18 \
+        clang-tidy-18 \
         clang-tools-18 \
+        libclang-18-dev \
         llvm-18 \
         llvm-18-dev \
         lld-18 \
@@ -48,12 +51,15 @@ RUN rm -rf /var/lib/apt/lists/* && \
         googletest \
         # misc
         make \
-        patchelf && \
+        patchelf \
+        xz-utils && \
     rm -rf /var/lib/apt/lists/*
 
 # Make clang-18 and LLVM tools the default (without version suffix)
 RUN update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100 && \
     update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100 && \
+    update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-18 100 && \
+    update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-18 100 && \
     ln -sf /usr/bin/llvm-strip-18 /usr/bin/llvm-strip && \
     ln -sf /usr/bin/llvm-objcopy-18 /usr/bin/llvm-objcopy && \
     ln -sf /usr/bin/llvm-objdump-18 /usr/bin/llvm-objdump && \
@@ -81,12 +87,18 @@ RUN git clone --depth=1 --branch v7.8.1 --recurse-submodules https://github.com/
     install -m 0755 bpftool/src/bpftool /usr/local/bin/bpftool && \
     rm -rf bpftool
 
-# Install uv globally (to /usr/local/bin) so any user can access it
-ENV UV_INSTALL_DIR=/usr/local/bin
+# Install uv and Python code-quality tools globally (to /usr/local/bin)
+ENV UV_INSTALL_DIR=/usr/local/bin \
+    UV_TOOL_BIN_DIR=/usr/local/bin \
+    UV_TOOL_DIR=/usr/local/share/uv/tools
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
     /usr/local/bin/uv python install 3.10 && \
     ln -sf $(/usr/local/bin/uv python find 3.10) /usr/local/bin/python3 && \
-    ln -sf $(/usr/local/bin/uv python find 3.10) /usr/local/bin/python
+    ln -sf $(/usr/local/bin/uv python find 3.10) /usr/local/bin/python && \
+    /usr/local/bin/uv tool install ruff && \
+    /usr/local/bin/uv tool install mypy && \
+    /usr/local/bin/uv tool install vulture && \
+    /usr/local/bin/uv tool install reformat-gherkin
 
 # flatc: official Linux zip is x86_64-only; skip on aarch64 (generated headers are checked in)
 RUN if [ -z "${TARGETARCH}" ] || [ "${TARGETARCH}" = "amd64" ]; then \
@@ -140,3 +152,48 @@ RUN set -eux; \
     PREFIX=/usr/local ./scripts/install.sh; \
     cd /tmp; \
     rm -rf /tmp/Bear "$HOME/.rustup" "$HOME/.cargo"
+
+# Build & install cppcheck (Ubuntu 20.04 apt 1.90 predates C++20)
+ARG CPPCHECK_VERSION=2.23.0
+RUN set -eux; \
+    git clone --depth=1 --branch "${CPPCHECK_VERSION}" https://github.com/danmar/cppcheck.git /tmp/cppcheck; \
+    cd /tmp/cppcheck; \
+    make -j"$(nproc)" CXX=clang++ MATCHCOMPILER=yes FILESDIR=/usr/local/share/cppcheck PREFIX=/usr/local install; \
+    cd /tmp; \
+    rm -rf /tmp/cppcheck
+
+# Install static quality-check CLIs (golangci-lint, shellcheck, helm, terraform)
+ARG GOLANGCI_LINT_VERSION=2.16.0
+ARG SHELLCHECK_VERSION=0.12.0
+ARG HELM_VERSION=4.3.3
+ARG TERRAFORM_VERSION=1.17.3
+RUN set -eux; \
+    arch="${TARGETARCH}"; \
+    if [ -z "${arch}" ]; then \
+        case "$(uname -m)" in \
+            x86_64) arch=amd64 ;; \
+            aarch64) arch=arm64 ;; \
+            *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;; \
+        esac; \
+    fi; \
+    case "${arch}" in \
+        amd64) sc_arch=x86_64 ;; \
+        arm64) sc_arch=aarch64 ;; \
+        *) echo "Unsupported TARGETARCH=${arch}" >&2; exit 1 ;; \
+    esac; \
+    curl -fsSL "https://github.com/golangci/golangci-lint/releases/download/v${GOLANGCI_LINT_VERSION}/golangci-lint-${GOLANGCI_LINT_VERSION}-linux-${arch}.tar.gz" -o /tmp/golangci.tgz; \
+    tar -xzf /tmp/golangci.tgz -C /tmp; \
+    install -m 0755 "/tmp/golangci-lint-${GOLANGCI_LINT_VERSION}-linux-${arch}/golangci-lint" /usr/local/bin/golangci-lint; \
+    rm -rf /tmp/golangci.tgz "/tmp/golangci-lint-${GOLANGCI_LINT_VERSION}-linux-${arch}"; \
+    curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.${sc_arch}.tar.xz" -o /tmp/shellcheck.txz; \
+    tar -xJf /tmp/shellcheck.txz -C /tmp; \
+    install -m 0755 "/tmp/shellcheck-v${SHELLCHECK_VERSION}/shellcheck" /usr/local/bin/shellcheck; \
+    rm -rf /tmp/shellcheck.txz "/tmp/shellcheck-v${SHELLCHECK_VERSION}"; \
+    curl -fsSL "https://get.helm.sh/helm-v${HELM_VERSION}-linux-${arch}.tar.gz" -o /tmp/helm.tgz; \
+    tar -xzf /tmp/helm.tgz -C /tmp; \
+    install -m 0755 "/tmp/linux-${arch}/helm" /usr/local/bin/helm; \
+    rm -rf /tmp/helm.tgz "/tmp/linux-${arch}"; \
+    curl -fsSL "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_${arch}.zip" -o /tmp/terraform.zip; \
+    unzip -o /tmp/terraform.zip terraform -d /usr/local/bin/; \
+    chmod 0755 /usr/local/bin/terraform; \
+    rm -f /tmp/terraform.zip

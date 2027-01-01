@@ -1,0 +1,25 @@
+# eBPF C uses Linux kernel snake_case conventions and -target bpf.
+InheritParentConfig: false
+
+Checks: >-
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-branch-clone,
+  -bugprone-macro-parentheses,
+  misc-redundant-expression,
+  readability-identifier-naming
+
+HeaderFilterRegex: '/src/(Kernel/[^v].*\.bpf\.h|Shared/[^c].*\.h)$'
+
+CheckOptions:
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.LocalVariableCase
+    value: lower_case
+  - key: readability-identifier-naming.ParameterCase
+    value: lower_case
+  - key: readability-identifier-naming.MacroDefinitionCase
+    value: UPPER_CASE
