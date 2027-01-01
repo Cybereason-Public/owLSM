@@ -11,9 +11,9 @@ $(error VERSION must be Major.Minor.Patch, got '$(VERSION)')
 endif
 
 # ---- Path Variables ------------------------------------------
-KERNEL_HDR_DIR     := $(CURDIR)/../../Kernel
-SHARED_HDR_DIR     := $(CURDIR)/../../Shared
-USERSPACE_SRC_DIR  := $(CURDIR)/../../Userspace
+KERNEL_HDR_DIR     := $(abspath $(CURDIR)/../../Kernel)
+SHARED_HDR_DIR     := $(abspath $(CURDIR)/../../Shared)
+USERSPACE_SRC_DIR  := $(abspath $(CURDIR)/../../Userspace)
 KERNEL_TESTS_DIR   := $(CURDIR)/kernel
 USERSPACE_TESTS_DIR := $(CURDIR)/userspace
 SCHEMA_INC          := $(USERSPACE_SRC_DIR)/configuration/schema.inc

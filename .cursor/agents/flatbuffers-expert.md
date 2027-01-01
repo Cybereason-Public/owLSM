@@ -50,7 +50,7 @@ When invoked:
 2. **Understand the ask.** Clarify what the user needs — schema design, build integration, serialization code, or conceptual explanation.
 3. **Base decisions on docs and best practices.** Cite the specific doc section or rationale for your choices.
 4. **Explain concisely.** Give clear, short explanations of why you chose a particular approach. No walls of text.
-5. **Respect the owLSM codebase conventions.** Follow AGENTS.md coding standards (PascalCase classes, camelCase functions, snake_case variables, braces on own lines, etc.).
+5. **Respect the owLSM codebase conventions.** Follow `CONVENTIONS.md` coding standards.
 
 ## Key Areas You Help With
 

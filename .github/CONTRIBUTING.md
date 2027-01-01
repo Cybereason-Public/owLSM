@@ -50,13 +50,13 @@ Use cursor version that supports [subagents](https://cursor.com/docs/context/sub
 
 ## Coding Conventions
 
-owLSM has specific coding conventions documented in the [`AGENTS.md`](../AGENTS.md) file. Please read it carefully before contributing code.
+owLSM has specific coding conventions documented in [`CONVENTIONS.md`](../CONVENTIONS.md) (the single source of truth). Please read it carefully before contributing code.
 
 ### Using the Lint Agent
 
-If you're using Cursor IDE, you can use the [lint-agent](.cursor/agents/lint-agent.md) to automatically check and fix coding convention violations. This agent:
+If you're using Cursor IDE, you can use the [lint-agent](../.cursor/agents/lint-agent.md) to automatically check and fix coding convention violations. This agent:
 
-- Enforces all conventions from `AGENTS.md`
+- Enforces all conventions from `CONVENTIONS.md`
 - Fixes style issues without changing logic
 - Verifies changes by building and running tests
 

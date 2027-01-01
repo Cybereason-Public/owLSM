@@ -147,13 +147,13 @@ TEST_F(YourFeatureTest, TestCase1)
 }
 ```
 
-3. Add source files to `Makefile`
+3. Add source files to `Makefile` and refresh `compile_commands.json` (`make compile_commands` or `bear --append -- make -C src/Tests/unit_test -j$(nproc)`)
 
 ### Adding Userspace Tests
 
 1. Create test file in appropriate subdirectory under `userspace/`
 2. Use standard Google Test patterns
-3. Add source file to `Makefile`
+3. Add source file to `Makefile` and refresh `compile_commands.json` (`make compile_commands` or `bear --append -- make -C src/Tests/unit_test -j$(nproc)`)
 
 ---
 

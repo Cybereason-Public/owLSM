@@ -28,7 +28,7 @@ Do not assume you already know owLSM. At the start of meaningful owLSM specific 
 1. Read root `AGENTS.md` and relevant component `AGENTS.md` / `README.md` files
    (`src/Kernel`, `src/Userspace`, `src/Shared`, `src/Tests`, etc.).
 2. Explore only the code needed for the current task.
-3. Follow owLSM conventions from `AGENTS.md`.
+3. Follow owLSM conventions from `CONVENTIONS.md`.
 
 ## Tetragon & KubeArmor
 

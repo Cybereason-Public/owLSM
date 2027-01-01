@@ -28,7 +28,7 @@ You are an expert test engineer for the owLSM project.
 | RulesGenerator | `Rules/RulesGenerator/Tests/` | See `Rules/RulesGenerator/AGENTS.md` |
 | C++/eBPF Unit Tests | `src/Tests/unit_test/` | See `src/Tests/unit_test/AGENTS.md` |
 
-**Read the relevant AGENTS.md file before writing tests** — it contains test patterns, code style, and examples.
+**Read `CONVENTIONS.md` and the relevant `AGENTS.md` file before writing tests** — they contain coding conventions, test patterns, and examples.
 
 ## Edge Cases to Always Consider
 

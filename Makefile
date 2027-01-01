@@ -59,7 +59,7 @@ PACKAGE_MODE   := owlsm
 endif
 
 # ---- Phony Targets -------------------------------------------
-.PHONY: all clean test tarball automation help kernel userspace rules_generator k8s profiler
+.PHONY: all clean test tarball automation help kernel userspace rules_generator k8s profiler compile_commands
 .DEFAULT_GOAL := all
 
 # ---- Build Targets -------------------------------------------
@@ -92,6 +92,15 @@ profiler:
 	@echo "==> Building Userspace profiler..."
 	@$(MAKE) -C $(USERSPACE_DIR) PROFILER_BUILD=1
 	@python3 $(SCRIPTS_DIR)/package.py profiler
+
+compile_commands:
+	@echo "==> Generating compile_commands.json with Bear..."
+	@bear -- sh -c '\
+		$(MAKE) -C $(KERNEL_DIR) -B -j$$(nproc) && \
+		$(MAKE) -C $(USERSPACE_DIR) -B K8S= -j$$(nproc) && \
+		$(MAKE) -C $(USERSPACE_DIR) -B K8S=1 .obj-k8s/kubernetes/kubernetes_client.o && \
+		$(MAKE) -C $(UNIT_TEST_DIR) -B -j$$(nproc) && \
+		$(MAKE) -C $(AUTOMATION_RESOURCES_DIR) -B -j$$(nproc)'
 
 # Top-level directory inside the archive stays "owlsm".
 ifdef ARCH
@@ -138,6 +147,7 @@ help:
 	@echo "  automation - Build and setup automation tests"
 	@echo "  rules_generator - Build RulesGenerator binary → Rules/RulesGenerator/rules_generator"
 	@echo "  profiler   - Release userspace build plus -g -DPROFILER_BUILD → build/owlsm/"
+	@echo "  compile_commands - Generate compile_commands.json for all C/C++ TUs using Bear"
 	@echo "  clean      - Clean all build artifacts (Linux and K8s)"
 	@echo "  help       - Show this help message"
 	@echo ""

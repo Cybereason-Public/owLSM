@@ -128,3 +128,15 @@ RUN mkdir -p "${GOMODCACHE}" /tmp/owlsm-client-go && \
     go mod init owlsm/kubernetes/client_go && \
     go get k8s.io/client-go@v0.32.3 k8s.io/apimachinery@v0.32.3 && \
     rm -rf /tmp/owlsm-client-go
+
+# Build & install Bear 4.3.1. Rust is removed to keep the image small.
+ARG BEAR_VERSION=4.3.1
+RUN set -eux; \
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable; \
+    export PATH="$HOME/.cargo/bin:$PATH"; \
+    git clone --depth=1 --branch "${BEAR_VERSION}" https://github.com/rizsotto/Bear.git /tmp/Bear; \
+    cd /tmp/Bear; \
+    cargo build --release -j"$(nproc)"; \
+    PREFIX=/usr/local ./scripts/install.sh; \
+    cd /tmp; \
+    rm -rf /tmp/Bear "$HOME/.rustup" "$HOME/.cargo"

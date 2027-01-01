@@ -1,0 +1,16 @@
+schema: "4.2"
+
+sources:
+  only_existing_files: true
+  files:
+    - pattern: "**/3rd_party/**"
+      action: exclude
+
+duplicates:
+  match_on:
+    - file
+
+format:
+  paths:
+    directory: absolute
+    file: absolute
