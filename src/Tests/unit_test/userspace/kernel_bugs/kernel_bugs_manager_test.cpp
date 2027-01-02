@@ -39,7 +39,7 @@ TEST_F(KernelBugsManagerTest, InitializeSucceedsWithRealBuggyKernelsDatabase)
 {
     const ebpf_features features{};
 
-    EXPECT_NO_THROW(KernelBugsManager::initialize(features, globals::BUGGY_KERNELS_PATH));
+    EXPECT_NO_THROW(KernelBugsManager::initialize(features, globals::BUGGY_KERNELS_JSON_PATH));
 }
 
 }
