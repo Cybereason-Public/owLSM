@@ -1,5 +1,7 @@
 import os
+import re
 import shutil
+from typing import Optional
 from elftools.elf.elffile import ELFFile
 from Utils.logger_utils import logger
 from state_db.file_db import file_db
@@ -86,6 +88,22 @@ def create_hard_link(source_path: str, target_path: str) -> bool:
     except Exception as e:
         logger.log_error(f"Failed to create hard link: {target_path}. Error: {e}")
         return False
+
+
+def find_regex_in_file(regex: str, path) -> Optional[str]:
+    if not os.path.exists(path):
+        logger.log_info(f"Failed to find regex in file: file does not exist: {path}")
+        return None
+
+    pattern = re.compile(regex)
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            match = pattern.search(line)
+            if match:
+                return match.group(1)
+
+    logger.log_info(f"Regex not found in file: {path}. Pattern: {regex}")
+    return None
 
 
 def get_build_id(binary_path: str) -> str:
